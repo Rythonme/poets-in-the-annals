@@ -2,12 +2,12 @@
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
   project: "History and Poemer · 史笔诗心",
-  updated: "2026-11-30 17:05",
+  updated: "2026-11-30 17:35",
   summary: {
-    total: 27,
-    done: 20,
+    total: 31,
+    done: 23,
     doing: 0,
-    todo: 7,
+    todo: 8,
     blocked: 0
   },
   tasks: [
@@ -251,6 +251,42 @@ window.KANBAN_DATA = {
       title: "创建 GitHub 私有仓库并首次提交",
       desc: "授权已完成；私有仓库 https://github.com/Rythonme/poets-in-the-annals 已建（PRIVATE，main），首次提交已推送。Pages workflow 因 OAuth 缺 workflow scope 暂缓，本地保留待上线补入。",
       status: "已完成",
+      owner: "用户 + WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P4-1",
+      phase: "P4 前端重构",
+      title: "检索网页设计技巧并重构布局",
+      desc: "参考 NN/g 搜索UI/筛选器/列表条目原则；地图压缩至 ≤1/2；常驻检索框 + 朝代 chips + 排序 + 卡片密度 + 分组折叠；键盘让位输入框。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P4-2",
+      phase: "P4 前端重构",
+      title: "代表作原文 + 释义展示",
+      desc: "右侧详情强化为史笔句 + 代表作原文 + 释义 + 背景；新增 data-gloss.js 释义层，201 首作品 99% 覆盖（含卷次后缀主名匹配）。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P4-3",
+      phase: "P4 人物扩充",
+      title: "人物扩至 100 人",
+      desc: "新增 2027-05（唐 22）、2027-06（宋 20 + 金元明清近代 18）。总计 100 人 / 581 节点 / 149 地点 / 8 比较，引用错误 0，A/B 占 80%。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P4-4",
+      phase: "P4 人物扩充",
+      title: "100 人齐备后再做合规复核",
+      desc: "按用户要求，合规复核推迟到 100 人齐备后。复核通过后补 workflow scope、开 Pages、服务端地图代理 + Referer 白名单。",
+      status: "待办",
       owner: "用户 + WorkBuddy",
       updated: "2026-11-30"
     }

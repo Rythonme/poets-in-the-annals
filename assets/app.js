@@ -47,6 +47,8 @@
     p.events.sort(function (a, b) { return a.year - b.year; });
   });
 
+  const GLOSS = window.WORK_GLOSS || {};
+
   const state = {
     view: "life",
     personId: "li_bai",
@@ -56,7 +58,12 @@
     quadrant: "同途同世",
     cmpIndex: 0,
     playing: false,
-    timer: null
+    timer: null,
+    query: "",
+    dynasty: "全部",
+    sort: "birth",
+    cardMode: "standard",
+    collapsed: {}
   };
 
   const el = {
@@ -72,7 +79,14 @@
     eventList: document.getElementById("eventList"),
     btnPrev: document.getElementById("btnPrev"),
     btnNext: document.getElementById("btnNext"),
-    btnPlay: document.getElementById("btnPlay")
+    btnPlay: document.getElementById("btnPlay"),
+    search: document.getElementById("globalSearch"),
+    searchClear: document.getElementById("searchClear"),
+    dynastyFilters: document.getElementById("dynastyFilters"),
+    sortSelect: document.getElementById("sortSelect"),
+    cardModeBtn: document.getElementById("cardModeBtn"),
+    collapseBtn: document.getElementById("collapseBtn"),
+    resultLine: document.getElementById("resultLine")
   };
 
   const colors = { ink: "#3c3a35", red: "#a4352b", blue: "#3d6a8c", white: "#fffdf7" };
@@ -194,6 +208,58 @@
     }
   }
 
+  // ---------- 检索 / 释义辅助 ----------
+  function baseName(t) {
+    return String(t || "").split(/[·:：]/)[0]
+      .replace(/[一二三四五六七八九十百]+首$/, "").replace(/\s/g, "");
+  }
+
+  function glossOf(work) {
+    if (!work) return "";
+    const g = work.gloss || work.yi;
+    if (g) return g;
+    const t = work.title || work.t || "";
+    if (GLOSS[t]) return GLOSS[t];
+    const key = t.replace(/[·:：\s]/g, "");
+    const base = baseName(t);
+    const keys = Object.keys(GLOSS);
+    // 去标点全等
+    let hit = keys.find(function (k) { return k.replace(/[·:：\s]/g, "") === key; });
+    if (hit) return GLOSS[hit];
+    // 主名匹配（处理「某某·明月几时有」「某某七首·其四」等后缀）
+    hit = keys.find(function (k) { return baseName(k) === base; });
+    if (hit) return GLOSS[hit];
+    // 取 · 之后的子名匹配（如「永州八记·小石潭记」→「小石潭记」）
+    const sub = String(t).indexOf("·") >= 0 ? String(t).split(/[·:：]/).slice(1).join("·") : "";
+    if (sub && GLOSS[sub]) return GLOSS[sub];
+    if (sub) {
+      hit = keys.find(function (k) { return baseName(k) === baseName(sub); });
+      if (hit) return GLOSS[hit];
+    }
+    // 库中键名是目标主名的前缀或反之（如「清平调」对「清平调词三首」）
+    hit = keys.find(function (k) { const kb = baseName(k); return kb.length >= 2 && base.indexOf(kb) === 0; });
+    return hit ? GLOSS[hit] : "";
+  }
+
+  function highlight(text, q) {
+    const s = esc(text);
+    if (!q) return s;
+    const term = esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try { return s.replace(new RegExp(term, "gi"), function (m) { return "<mark>" + m + "</mark>"; }); }
+    catch (err) { return s; }
+  }
+
+  function workTitle(e) {
+    return e.work ? (e.work.title || e.work.t || "") : "";
+  }
+
+  function personMatches(p, q) {
+    if (!q) return true;
+    const hay = [p.name, p.courtesy || "", p.birthplace || "", p.intro || "", p.dynasty || ""]
+      .concat(p.events.map(function (e) { return e.title + " " + workTitle(e); })).join(" ").toLowerCase();
+    return hay.indexOf(q.toLowerCase()) >= 0;
+  }
+
   // ---------- 卡片 ----------
   function tagHtml(items, cls) {
     return (items || []).map(function (k) {
@@ -210,14 +276,33 @@
     const moodLabels = (ev.moods || []).map(function (k) {
       return CFG.moods[k] ? CFG.moods[k].label : k;
     });
-    const workHtml = ev.work ?
-      '<div class="card-block">' +
-        '<div class="label">诗心 · 作品</div>' +
-        '<div class="card-title">' + esc(ev.work.title) + "</div>" +
-        '<div class="card-sub">约 ' + esc(ev.work.year) + " 年</div>" +
-        '<div class="work-text">' + esc(ev.work.text) + "</div>" +
-        '<div class="work-bg">' + esc(ev.work.background) + "</div>" +
-      "</div>" : '<div class="card-block"><div class="label">诗心 · 作品</div><div class="hint">此节点为生平起点，暂无系年作品。</div></div>';
+
+    // 诗心 · 代表作：原文 + 释义 + 创作背景，并列出该人物其它系年作品便于跳转
+    let workHtml = '<div class="card-block"><div class="label">诗心 · 代表作</div>';
+    if (ev.work) {
+      const gloss = glossOf(ev.work);
+      workHtml += '<div class="card-title">' + esc(ev.work.title) + "</div>" +
+        '<div class="card-sub">约 ' + esc(ev.work.year) + " 年 · 作于「" + esc(pl.ancient || pl.modern || "") + "」</div>" +
+        '<div class="work-original">' + esc(ev.work.text) + "</div>";
+      if (gloss) {
+        workHtml += '<div class="work-gloss-label">释义</div><div class="work-gloss">' + esc(gloss) + "</div>";
+      }
+      if (ev.work.background) {
+        workHtml += '<div class="work-bg">创作背景：' + esc(ev.work.background) + "</div>";
+      }
+    } else {
+      workHtml += '<div class="hint">此节点暂无系年作品，可点选下方其它站点查看代表作。</div>';
+    }
+    const otherWorks = p.events.map(function (e, i) {
+      return { e: e, i: i };
+    }).filter(function (x) { return x.e.work && x.i !== idx; });
+    if (otherWorks.length) {
+      workHtml += '<div class="work-nav">' + otherWorks.slice(0, 8).map(function (x) {
+        return '<button type="button" data-work-i="' + x.i + '">' +
+          esc(workTitle(x.e)) + " · " + esc(x.e.year) + "</button>";
+      }).join("") + "</div>";
+    }
+    workHtml += "</div>";
 
     return '<div class="card-block">' +
       '<div class="label">史笔 · 正史一句</div>' +
@@ -256,27 +341,61 @@
   }
 
   // ---------- 四种视角 ----------
-  function renderPersonList() {
-    const order = ["唐", "五代南唐", "宋", "近代"];
-    const groups = order.map(function (dyn) {
-      return { dyn: dyn, list: PERSONS.filter(function (p) { return p.dynasty === dyn; }) };
-    }).filter(function (g) { return g.list.length; });
-    PERSONS.forEach(function (p) {
-      if (!order.some(function (d) { return d === p.dynasty; })) {
-        let g = groups.find(function (x) { return x.dyn === p.dynasty; });
-        if (!g) { g = { dyn: p.dynasty, list: [] }; groups.push(g); }
-        g.list.push(p);
-      }
-    });
-    const items = groups.map(function (g) {
-      return '<div class="person-group">' + esc(g.dyn) + " · " + g.list.length + "人</div>" +
-        g.list.map(function (p) {
-          return '<div class="person-item' + (p.id === state.personId ? " active" : "") +
-            '" data-person="' + esc(p.id) + '"><div class="name">' + esc(p.name) +
-            '</div><div class="meta">' + esc(p.birth) + "–" + esc(p.death) + " · " + p.events.length + "节点</div></div>";
-        }).join("");
+  function renderDynastyChips() {
+    const counts = {};
+    PERSONS.forEach(function (p) { counts[p.dynasty] = (counts[p.dynasty] || 0) + 1; });
+    const dyns = ["全部"].concat(Object.keys(counts));
+    el.dynastyFilters.innerHTML = dyns.map(function (d) {
+      const n = d === "全部" ? PERSONS.length : counts[d];
+      return '<button type="button" class="chip' + (state.dynasty === d ? " active" : "") +
+        '" data-dyn="' + esc(d) + '">' + esc(d) + '<span class="num">' + n + "</span></button>";
     }).join("");
-    return '<div class="person-list">' + items + "</div>";
+  }
+
+  function filteredPersons() {
+    const q = state.query.trim();
+    let list = PERSONS.filter(function (p) {
+      return (state.dynasty === "全部" || p.dynasty === state.dynasty) && personMatches(p, q);
+    });
+    if (state.sort === "name") {
+      list = list.slice().sort(function (a, b) { return a.name.localeCompare(b.name, "zh"); });
+    } else if (state.sort === "events") {
+      list = list.slice().sort(function (a, b) { return b.events.length - a.events.length || a.birth - b.birth; });
+    } else {
+      list = list.slice().sort(function (a, b) { return a.birth - b.birth; });
+    }
+    return list;
+  }
+
+  function renderPersonList() {
+    const q = state.query.trim();
+    const list = filteredPersons();
+    el.resultLine.innerHTML = (q || state.dynasty !== "全部")
+      ? '检索到 <b>' + list.length + "</b> 位诗人" + (q ? '（含"' + esc(q) + '"）' : "")
+      : "共 <b>" + list.length + "</b> 位诗人 · 按" +
+        (state.sort === "name" ? "姓名" : state.sort === "events" ? "节点数" : "生年") + "排列";
+
+    const order = ["唐", "五代南唐", "宋", "近代"];
+    const dynSet = {};
+    list.forEach(function (p) { dynSet[p.dynasty] = 1; });
+    const groupNames = order.filter(function (d) { return dynSet[d]; })
+      .concat(Object.keys(dynSet).filter(function (d) { return order.indexOf(d) < 0; }));
+    const items = groupNames.map(function (dyn) {
+      const gl = list.filter(function (p) { return p.dynasty === dyn; });
+      const collapsed = !!state.collapsed[dyn];
+      return '<div class="person-group' + (collapsed ? " collapsed" : "") + '" data-group="' + esc(dyn) + '">' +
+        '<span>' + esc(dyn) + " · " + gl.length + "人</span><span class=\"caret\">▼</span></div>" +
+        (collapsed ? "" : gl.map(function (p) {
+          const hit = q ? p.events.find(function (e) { return workTitle(e).toLowerCase().indexOf(q.toLowerCase()) >= 0; }) : null;
+          return '<div class="person-item' + (p.id === state.personId ? " active" : "") +
+            '" data-person="' + esc(p.id) + '"><div class="name">' + highlight(p.name, q) +
+            '</div><div class="meta">' + esc(p.birth) + "–" + esc(p.death) + " · " + p.events.length + "节点</div>" +
+            (hit ? '<div class="work-hit">作品命中：<em>' + esc(workTitle(hit)) + "</em></div>" : "") +
+            "</div>";
+        }).join(""));
+    }).join("");
+    return '<div class="person-list' + (state.cardMode === "compact" ? " compact" : "") + '">' +
+      (items || '<div class="no-result">未找到匹配的诗人。<br>试试搜索姓名、作品名或地点。</div>') + "</div>";
   }
 
   function renderTimeline() {
@@ -302,6 +421,13 @@
         render();
       });
     });
+    el.leftContent.querySelectorAll("[data-group]").forEach(function (n) {
+      n.addEventListener("click", function () {
+        const g = n.getAttribute("data-group");
+        state.collapsed[g] = !state.collapsed[g];
+        renderPersonListIntoLeft();
+      });
+    });
     el.eventList.querySelectorAll("[data-i]").forEach(function (n) {
       n.addEventListener("click", function () {
         state.eventIndex = parseInt(n.getAttribute("data-i"), 10);
@@ -310,15 +436,29 @@
     });
   }
 
+  // 只重绘人物列表（分组折叠用），不改时间轴与地图
+  function renderPersonListIntoLeft() {
+    const intro = el.leftContent.querySelector(".card-block");
+    const introHtml = intro ? intro.outerHTML : "";
+    el.leftContent.innerHTML = renderPersonList() + introHtml;
+    bindLeftCommon();
+  }
+
   function renderLife() {
     const p = currentPerson();
     const ev = currentEvent();
     el.leftTitle.textContent = "人物 · 一生";
-    el.leftContent.innerHTML = renderPersonList() +
-      '<div class="card-block" style="margin-top:12px"><div class="label">生平</div><div class="hint">' + esc(p.intro) + "</div></div>";
+    renderDynastyChips();
+    el.leftContent.innerHTML = renderPersonList() + introCard();
     renderTimeline();
     bindLeftCommon();
     el.rightContent.innerHTML = eventCard(ev, p, state.eventIndex);
+    el.rightContent.querySelectorAll("[data-work-i]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.eventIndex = parseInt(b.getAttribute("data-work-i"), 10);
+        render();
+      });
+    });
     el.mapTag.textContent = "一生 · " + p.name;
     drawMap(
       p.events.map(function (e, i) {
@@ -515,6 +655,8 @@
 
   function render() {
     syncViewButtons();
+    const toolbar = document.getElementById("toolbar");
+    if (toolbar) toolbar.style.display = state.view === "life" ? "flex" : "none";
     if (state.view === "life") renderLife();
     else if (state.view === "place") renderPlace();
     else if (state.view === "time") renderTime();
@@ -543,12 +685,71 @@
       state.eventIndex = parseInt(el.yearRange.value, 10);
       render();
     });
+
+    // ---- 工具栏：检索 / 筛选 / 排序 / 密度 ----
+    if (el.search) {
+      el.search.addEventListener("input", function () {
+        state.query = el.search.value;
+        el.searchClear.classList.toggle("show", !!state.query);
+        if (state.view !== "life") { state.view = "life"; syncViewButtons(); }
+        render();
+      });
+    }
+    if (el.searchClear) {
+      el.searchClear.addEventListener("click", function () {
+        el.search.value = ""; state.query = "";
+        el.searchClear.classList.remove("show");
+        render();
+        el.search.focus();
+      });
+    }
+    if (el.dynastyFilters) {
+      el.dynastyFilters.addEventListener("click", function (e) {
+        const b = e.target.closest("[data-dyn]");
+        if (!b) return;
+        state.dynasty = b.getAttribute("data-dyn");
+        renderDynastyChips();
+        renderPersonListIntoLeft();
+      });
+    }
+    if (el.sortSelect) {
+      el.sortSelect.addEventListener("change", function () {
+        state.sort = el.sortSelect.value;
+        if (state.view === "life") { el.leftContent.innerHTML = renderPersonList() + introCard(); bindLeftCommon(); }
+      });
+    }
+    if (el.cardModeBtn) {
+      el.cardModeBtn.addEventListener("click", function () {
+        state.cardMode = state.cardMode === "standard" ? "compact" : "standard";
+        el.cardModeBtn.textContent = "卡片：" + (state.cardMode === "standard" ? "标准" : "紧凑");
+        if (state.view === "life") { el.leftContent.innerHTML = renderPersonList() + introCard(); bindLeftCommon(); }
+      });
+    }
+    if (el.collapseBtn) {
+      el.collapseBtn.addEventListener("click", function () {
+        const keys = ["唐", "五代南唐", "宋", "近代"].filter(function (d) {
+          return PERSONS.some(function (p) { return p.dynasty === d; });
+        });
+        const anyOpen = keys.some(function (d) { return !state.collapsed[d]; });
+        keys.forEach(function (d) { state.collapsed[d] = anyOpen; });
+        el.collapseBtn.textContent = anyOpen ? "展开分组" : "收起分组";
+        if (state.view === "life") renderPersonListIntoLeft();
+      });
+    }
+
     document.addEventListener("keydown", function (e) {
+      const tag = (e.target && e.target.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "select" || tag === "textarea") return;
       if (state.view !== "life") return;
       if (e.key === "ArrowLeft") { state.eventIndex = Math.max(0, state.eventIndex - 1); render(); }
       else if (e.key === "ArrowRight") { state.eventIndex = Math.min(currentPerson().events.length - 1, state.eventIndex + 1); render(); }
       else if (e.key === " ") { e.preventDefault(); togglePlay(); }
     });
+  }
+
+  function introCard() {
+    const p = currentPerson();
+    return '<div class="card-block" style="margin-top:12px"><div class="label">生平</div><div class="hint">' + esc(p.intro) + "</div></div>";
   }
 
   readUrl();

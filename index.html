@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>史笔诗心 · History and Poemer</title>
+<title>史笔诗心 · Poets in the Annals</title>
 <link rel="stylesheet" href="assets/style.css">
 <script type="text/javascript">
   window._TMapSecurityConfig = {
@@ -18,17 +18,39 @@
     <h1>史笔诗心</h1>
     <span class="slogan">史书寥寥几笔，诗人波澜一生</span>
   </div>
-  <nav class="views" id="views">
-    <button class="view-btn active" data-view="life">一生</button>
-    <button class="view-btn" data-view="place">一地</button>
-    <button class="view-btn" data-view="time">一时</button>
-    <button class="view-btn" data-view="compare">对照</button>
-  </nav>
+  <div class="header-right">
+    <label class="search-wrap" for="globalSearch">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input type="search" id="globalSearch" placeholder="检索诗人 / 作品 / 地点 / 母题" autocomplete="off" spellcheck="false">
+      <button type="button" id="searchClear" class="search-clear" title="清除检索" aria-label="清除检索">×</button>
+    </label>
+    <nav class="views" id="views" aria-label="视角切换">
+      <button class="view-btn active" data-view="life">一生</button>
+      <button class="view-btn" data-view="place">一地</button>
+      <button class="view-btn" data-view="time">一时</button>
+      <button class="view-btn" data-view="compare">对照</button>
+    </nav>
+  </div>
 </header>
 
 <main class="layout">
   <aside class="panel panel-left">
-    <h2 id="leftTitle">人物</h2>
+    <div class="left-head">
+      <h2 id="leftTitle">人物</h2>
+      <div class="toolbar" id="toolbar">
+        <div class="filter-row" id="dynastyFilters" role="group" aria-label="朝代筛选"></div>
+        <div class="tool-row">
+          <select id="sortSelect" aria-label="排序方式">
+            <option value="birth">按生年</option>
+            <option value="name">按姓名</option>
+            <option value="events">按节点数</option>
+          </select>
+          <button id="cardModeBtn" class="mini-btn" title="切换卡片密度">卡片：标准</button>
+          <button id="collapseBtn" class="mini-btn" title="展开/收起分组">收起分组</button>
+        </div>
+        <div class="result-line" id="resultLine"></div>
+      </div>
+    </div>
     <div id="leftContent"></div>
     <div class="timeline-box" id="timelineBox">
       <h3>时间轴</h3>
@@ -41,13 +63,15 @@
       <div class="year-label" id="yearLabel"></div>
       <div class="event-list" id="eventList"></div>
     </div>
-    <p class="footer-note">键盘：← → 逐站，空格播放/暂停。点击站点可定位地图与双栏卡片。</p>
+    <p class="footer-note">键盘：← → 逐站，空格播放/暂停。点选人物或站点，地图与史笔/诗心双栏同步。</p>
   </aside>
 
-  <section class="map-wrap">
-    <div id="map"></div>
-    <div class="map-tag" id="mapTag">一生 · 李白</div>
-    <div class="map-caption" id="mapCaption">历史政区与疆域为示意性复原，不替代严谨测绘成果。本样板仅以文字考据标注当年归属，未绘制未经查证的历史边界。</div>
+  <section class="map-col">
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div class="map-tag" id="mapTag">一生 · 李白</div>
+    </div>
+    <div class="map-caption" id="mapCaption">历史政区与疆域为示意性复原，不替代严谨测绘成果。仅以文字考据标注当年归属，未绘制未经查证的历史边界。</div>
   </section>
 
   <aside class="panel panel-right">
@@ -59,11 +83,14 @@
 <script src="assets/data-places.js"></script>
 <script src="assets/data-persons.js"></script>
 <script src="assets/data-comparisons.js"></script>
+<script src="assets/data-gloss.js"></script>
 <script src="assets/data-batch-2026-12.js"></script>
 <script src="assets/data-batch-2027-01.js"></script>
 <script src="assets/data-batch-2027-02.js"></script>
 <script src="assets/data-batch-2027-03.js"></script>
 <script src="assets/data-batch-2027-04.js"></script>
+<script src="assets/data-batch-2027-05.js"></script>
+<script src="assets/data-batch-2027-06.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
