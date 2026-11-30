@@ -1,6 +1,6 @@
 # GitHub Pages 公开站发布与合规清单
 
-> 目标：100 人数据齐备并通过合规复核后，把本地静态站发布为公开可访问站点。当前仓库仍为 PRIVATE，未开 Pages。
+> **已上线（2026-11-30）**：https://rythonme.github.io/poets-in-the-annals/ ，GitHub Actions 自动部署 `main` 分支。以下清单保留作发布记录与后续运维依据。
 
 ## 一、发布前检查（2026-11-30 复核结果详见 `docs/COMPLIANCE_REVIEW.md`）
 
@@ -13,7 +13,7 @@
 - [x] README 与 LICENSE 已随仓库公开；许可证名称已统一为「史笔诗心 · Poets in the Annals」
 - [x] 未包含任何未经授权的整站复制内容
 - [x] **代理阻塞项已解决**：公开站直连腾讯 GL JS 体验版（无 Key、无代理），运行时检测见 `index.html`（2026-11-30）
-- [ ] **上线阻塞项**：`gh auth refresh -s workflow` 后补入 Pages workflow，并复核 Key 不进入前端
+- [x] **workflow 已补入并授权**（2026-11-30，commit `5886446`）；上线复验：站点 200 可访问、关键资源 200、Network 无明文 Key
 
 ## 二、仓库与 Pages 配置
 

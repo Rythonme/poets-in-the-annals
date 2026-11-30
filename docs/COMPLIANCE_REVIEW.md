@@ -3,7 +3,7 @@
 - **复核日期**：2026-11-30
 - **复核触发**：人物已达 100 人，按约定进入上线前合规复核
 - **复核范围**：本地静态站全部前端代码、批次数据、许可证与发布文档、GitHub 仓库状态
-- **结论**：**本地站合规通过**；公开站有 2 项上线阻塞项，完成并复验后方可转公开、开 Pages
+- **结论**：**本地站合规通过**；两项上线阻塞项已于 2026-11-30 解决，站点已公开上线并通过复验
 
 ## 一、逐项检查结果
 
@@ -62,11 +62,11 @@
 4. **存疑节点缺少代码防线**：`renderLife` 增加过滤，「存疑」级节点不落针、不连线（当前数据中没有此类节点，属预防性加固）。
 5. **时间轴位置调整**（用户同期要求）：从左栏移至地图正下方，改为横向站点条带，当前站点自动滚入可视区。
 
-## 三、上线阻塞项（转公开前必须完成）
+## 三、上线阻塞项（均已解决，2026-11-30 上线）
 
-1. **地图代理 ✅ 已解决（2026-11-30）**：用户定案 GitHub 环境方案。公开站托管在 GitHub Pages，当前站点仅用腾讯 GL JS 渲染底图（未调用需 Key 的 WebService API），直连官方体验版即可，无 Key、无代理服务器。`index.html` 加运行时检测：占位符未被 WorkBuddy 注入时删除 `_TMapSecurityConfig` 直连官方；源码中 `__WB_*` 字样仅为占位符与检测标记，不是 Key。
-2. **补入 Pages workflow（进行中）**：当前 OAuth token 缺 `workflow` scope。执行 `gh auth refresh -s workflow` → 用户浏览器授权 → `git add -f .github/workflows/pages.yml` → 提交 → 转公开 → 开 Pages → 无痕窗口复验 Network 无明文 Key。
+1. **地图代理 ✅ 已解决**：用户定案 GitHub 环境方案。公开站托管在 GitHub Pages，当前站点仅用腾讯 GL JS 渲染底图（未调用需 Key 的 WebService API），直连官方体验版即可，无 Key、无代理服务器。`index.html` 加运行时检测：占位符未被 WorkBuddy 注入时删除 `_TMapSecurityConfig` 直连官方；源码中 `__WB_*` 字样仅为占位符与检测标记，不是 Key。
+2. **Pages workflow ✅ 已解决**：`gh auth refresh -s workflow` 用户授权完成（token scopes 含 `workflow`）→ `git add -f .github/workflows/pages.yml` 提交（commit `5886446`）→ 仓库转公开 → 开启 Pages（build_type=workflow）→ 部署成功。**上线复验**：https://rythonme.github.io/poets-in-the-annals/ 返回 200，关键资源全部 200，页面源码无明文 Key（仅占位符字样）。
 
 ## 四、复核结论
 
-本地静态站在地图服务商、坐标系、考据分级、第三方许可、版权声明、隐私与仓库状态方面均通过复核，可供本地与私有仓库阶段使用。公开站发布须先完成第三节剩余阻塞项（Pages workflow 权限）并复验，之后按 `docs/GITHUB_PAGES.md` 清单转公开并启用 Pages。
+本地静态站在地图服务商、坐标系、考据分级、第三方许可、版权声明、隐私与仓库状态方面均通过复核。两项上线阻塞项已解决，站点于 2026-11-30 公开上线：**https://rythonme.github.io/poets-in-the-annals/**（仓库同步转公开）。后续按 `docs/GITHUB_PAGES.md` 第五节做月度发布与季度合规复查。

@@ -1,5 +1,12 @@
 # 变更日志
 
+## v0.8.0 — 2026-11-30（正式上线 GitHub Pages）
+
+- **在线站点**：https://rythonme.github.io/poets-in-the-annals/ ；仓库转公开；GitHub Actions 自动部署 `main` 分支（`.github/workflows/pages.yml`，commit `5886446`）。
+- 地图代理定案 GitHub 环境方案：公开站直连腾讯 GL JS 体验版（无 Key、无代理服务器）；`index.html` 运行时检测占位符，本地走 WorkBuddy 代理、公开站直连官方。
+- workflow 权限经设备码授权补齐（`gh auth refresh -s workflow`）；首次部署因 Pages 启用时序失败，重跑成功。
+- 上线复验：站点与关键资源 200、页面源码无明文 Key；README / 发布清单 / 合规报告同步上线状态。
+
 ## v0.7.0 — 2026-11-30（时间轴移位 + 合规复核）
 
 - 时间轴从左栏移至地图正下方，改为横向站点条带；当前站点自动滚入可视区，地图高度不再被挤压。

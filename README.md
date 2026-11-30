@@ -6,14 +6,15 @@
 
 ## 当前状态（2026-11-30）
 
-- 仓库：中文名「史笔诗心」，英文名 **Poets in the Annals**，标识 `poets-in-the-annals`，地址 https://github.com/Rythonme/poets-in-the-annals （**私有**，未开 Pages）
+- 仓库：中文名「史笔诗心」，英文名 **Poets in the Annals**，标识 `poets-in-the-annals`，地址 https://github.com/Rythonme/poets-in-the-annals （**公开**）
+- **在线站点（GitHub Pages）**：https://rythonme.github.io/poets-in-the-annals/ （2026-11-30 上线，GitHub Actions 自动部署 `main` 分支）
 - 人物：**100 人**（唐 44 / 五代南唐 1 / 宋 35 / 金 1 / 元 4 / 明 4 / 清 7 / 近代 4）
 - 节点：**581 个**关键时刻，每节点含史笔句、出处、作品、古今地名、当年政区、置信度与异说
 - 作品与释义：**201 首**系年作品，**99%** 附白话释义（`assets/data-gloss.js` 释义追加层）
 - 地点：**149 处**，历史政区仅作文字考据标注，未绘制未经查证的古代边界
 - 比较：**8 条**四象限关系；A/B 级节点才可进入比较；A/B 占比 80%
 - 前端：地图版面压缩至 ≤1/2；常驻检索框（诗人/作品/地点/母题）、朝代筛选、排序、卡片密度切换；右侧详情展示"史笔句 + 代表作原文 + 释义"
-- 发布形态：本地静态站可运行；已提交到私有仓库；**100 人齐备后再做合规复核**，通过后转公开并开 Pages
+- 发布形态：**已上线**（GitHub Pages）；合规复核通过（`docs/COMPLIANCE_REVIEW.md`）；地图直连腾讯 GL JS 体验版，前端无 Key
 
 ## 本地运行
 

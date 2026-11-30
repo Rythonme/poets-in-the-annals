@@ -2,12 +2,12 @@
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
   project: "Poets in the Annals · 史笔诗心",
-  updated: "2026-11-30 17:40",
+  updated: "2026-11-30 17:55",
   summary: {
-    total: 33,
-    done: 25,
+    total: 34,
+    done: 27,
     doing: 0,
-    todo: 8,
+    todo: 7,
     blocked: 0
   },
   tasks: [
@@ -285,8 +285,8 @@ window.KANBAN_DATA = {
       id: "P4-4",
       phase: "P4 人物扩充",
       title: "100 人齐备后再做合规复核",
-      desc: "本地站合规复核已通过，报告见 docs/COMPLIANCE_REVIEW.md。上线阻塞项：替换地图代理占位符 + 补 workflow scope + 开 Pages。",
-      status: "待办",
+      desc: "本地站合规复核通过（docs/COMPLIANCE_REVIEW.md）；两项上线阻塞项已解决，站点已公开上线并复验无明文 Key。",
+      status: "已完成",
       owner: "用户 + WorkBuddy",
       updated: "2026-11-30"
     },
@@ -306,6 +306,15 @@ window.KANBAN_DATA = {
       desc: "时间轴从左栏改为地图下方横向站点条带，当前站点自动滚入可视区；左栏保留纯人物列表。",
       status: "已完成",
       owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P5-3",
+      phase: "P5 合规与发布",
+      title: "GitHub Pages 公开上线",
+      desc: "地图直连方案落地（无Key无代理）→ workflow 授权（设备码）→ workflow 补入推送 → 转公开 → 开 Pages → 部署成功。在线地址 https://rythonme.github.io/poets-in-the-annals/ ，复验通过。",
+      status: "已完成",
+      owner: "用户 + WorkBuddy",
       updated: "2026-11-30"
     }
   ]
