@@ -1,5 +1,13 @@
 # 变更日志
 
+## v0.5.0 — 2026-11-30（私有仓库上线）
+
+- GitHub 授权完成（账号 `Rythonme`），创建**私有**仓库 https://github.com/Rythonme/poets-in-the-annals ，默认分支 `main`。
+- 完成首次提交与推送：40 人 / 401 节点 / 136 地点 / 8 比较全部入库，共 2 次提交。
+- 因 OAuth 令牌缺 `workflow` scope，`.github/workflows/pages.yml` 暂未推送（本地保留、已加忽略规则）；公开上线时用 `gh auth refresh -s workflow` 补权限后 `git add -f` 补入。
+- 仓库可见性保持 **PRIVATE**，未开 Pages；README 与发布文档已同步仓库地址与上线步骤。
+- `.workbuddy/` 内部工作日志已加入 `.gitignore`，不进入版本库。
+
 ## v0.4.0 — 2026-11-30（深度补齐完成）
 
 - 40 人全部补齐至每人 10–11 节点：新增 `data-batch-2027-01`（唐前期 10 人）、`2027-02`（唐中晚与五代 11 人）、`2027-03`（宋 14 人）、`2027-04`（近代 2 人），共 **259 个新节点**。

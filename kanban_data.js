@@ -2,12 +2,12 @@
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
   project: "History and Poemer · 史笔诗心",
-  updated: "2026-11-30 16:56",
+  updated: "2026-11-30 17:05",
   summary: {
     total: 27,
-    done: 19,
+    done: 20,
     doing: 0,
-    todo: 8,
+    todo: 7,
     blocked: 0
   },
   tasks: [
@@ -249,8 +249,8 @@ window.KANBAN_DATA = {
       id: "P3-6",
       phase: "P3 双站发布",
       title: "创建 GitHub 私有仓库并首次提交",
-      desc: "仓库名「史笔诗心 / Poets in the Annals」，标识 poets-in-the-annals；CLI 已安装，授权待用户在浏览器确认。确认后建私有仓库、推送并暂不开 Pages。",
-      status: "待办",
+      desc: "授权已完成；私有仓库 https://github.com/Rythonme/poets-in-the-annals 已建（PRIVATE，main），首次提交已推送。Pages workflow 因 OAuth 缺 workflow scope 暂缓，本地保留待上线补入。",
+      status: "已完成",
       owner: "用户 + WorkBuddy",
       updated: "2026-11-30"
     }
