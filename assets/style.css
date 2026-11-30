@@ -125,16 +125,7 @@ button { color: var(--ink); }
 .person-list.compact .person-item .work-hit { display: inline; margin-left: 8px; }
 .no-result { font-size: 12px; color: var(--ink-3); padding: 20px 8px; text-align: center; line-height: 1.8; }
 
-/* ---------- 时间轴 ---------- */
-.timeline-box { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
-.timeline-row { display: flex; align-items: center; gap: 8px; }
-.timeline-row button {
-  border: 1px solid var(--line); background: #fff; color: var(--ink);
-  border-radius: 4px; padding: 3px 9px; cursor: pointer; font-size: 12px;
-}
-.timeline-row button:hover { border-color: var(--cinnabar); }
-input[type="range"] { flex: 1; accent-color: var(--cinnabar); min-width: 40px; }
-.year-label { font-size: 12px; color: var(--cinnabar); min-width: 92px; text-align: right; }
+/* ---------- 时间轴：地图下方的横向站点条带 ---------- */
 .event-list { margin-top: 12px; display: flex; flex-direction: column; gap: 3px; }
 .event-item {
   display: flex; gap: 8px; align-items: baseline;
@@ -145,6 +136,32 @@ input[type="range"] { flex: 1; accent-color: var(--cinnabar); min-width: 40px; }
 .event-item .yr { color: var(--ink-3); min-width: 34px; }
 .event-item.conf-C::after { content: "待考"; font-size: 10px; color: var(--amber); }
 mark { background: #f5e08a; color: inherit; border-radius: 2px; }
+
+.timeline-box {
+  flex: 0 0 auto; border-top: 1px solid var(--line);
+  background: var(--paper-2); padding: 8px 12px 9px;
+}
+.timeline-head { display: flex; align-items: center; gap: 10px; }
+.timeline-box h3 { font-size: 12px; font-weight: 500; margin: 0; color: var(--cinnabar); letter-spacing: .08em; white-space: nowrap; }
+.timeline-row { display: flex; align-items: center; gap: 7px; flex: 1; min-width: 160px; }
+.timeline-row button {
+  border: 1px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 4px; padding: 3px 9px; cursor: pointer; font-size: 12px;
+}
+.timeline-row button:hover { border-color: var(--cinnabar); }
+input[type="range"] { flex: 1; accent-color: var(--cinnabar); min-width: 40px; }
+.year-label { font-size: 11.5px; color: var(--cinnabar); white-space: nowrap; }
+.timeline-stops {
+  margin-top: 8px; display: flex; flex-direction: row; gap: 6px;
+  overflow-x: auto; padding-bottom: 5px; scrollbar-width: thin;
+}
+.timeline-stops .event-item {
+  flex: 0 0 auto; max-width: 172px; padding: 4px 9px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 11px; white-space: nowrap;
+}
+.timeline-stops .event-item .yr { min-width: auto; }
+.timeline-stops .event-item > span:last-child { overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- 地图列（最多 1/2 版面） ---------- */
 .map-col { position: relative; display: flex; flex-direction: column; min-width: 0; }
@@ -159,6 +176,10 @@ mark { background: #f5e08a; color: inherit; border-radius: 2px; }
   border-top: 1px solid var(--line); background: var(--paper-2);
   padding: 8px 12px; font-size: 10.5px; color: var(--ink-3); line-height: 1.6;
 }
+.license-note { margin-top: 5px; }
+.license-note summary { cursor: pointer; color: var(--ink-2); font-size: 10.5px; }
+.license-note summary:hover { color: var(--cinnabar); }
+.license-note > div { margin-top: 3px; }
 
 /* ---------- 详情卡片 ---------- */
 .card-block { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 14px; margin-bottom: 12px; }

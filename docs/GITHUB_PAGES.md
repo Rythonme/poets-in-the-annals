@@ -1,17 +1,19 @@
 # GitHub Pages 公开站发布与合规清单
 
-> 目标：40 人数据齐备后，把本地静态站发布为公开可访问站点。当前为发布准备，不提前上线。
+> 目标：100 人数据齐备并通过合规复核后，把本地静态站发布为公开可访问站点。当前仓库仍为 PRIVATE，未开 Pages。
 
-## 一、发布前检查（必须全部通过）
+## 一、发布前检查（2026-11-30 复核结果详见 `docs/COMPLIANCE_REVIEW.md`）
 
-- [ ] 人物数达到 40，且校验脚本输出 `ERRORS 0`
-- [ ] 所有节点的出处、置信度、异说字段完整
-- [ ] 地图合规：仅使用腾讯 / 高德 / 百度 / 天地图；前端无 Key；GCJ-02；无 OSM / Google / Mapbox
-- [ ] 页面常驻「历史政区与疆域为示意性复原」说明
-- [ ] 政权并立与异族政权节点标明归属（如 1140 年济南属金、937—975 年金陵属南唐）
-- [ ] 第三方数据许可页齐备：chinese-poetry（MIT）、CHGIS / Hartwell（学术非商用）、DataV GeoJSON（仅本地参照）
-- [ ] README 与 LICENSE 已随仓库公开
-- [ ] 未包含任何未经授权的整站复制内容
+- [x] 人物数达到 100，且校验脚本输出 `ERRORS 0`（100 人 / 581 节点 / 149 地点 / 8 比较）
+- [x] 所有节点的出处、置信度、异说字段完整（581 节点均有出处；A 193 / B 271 / C 117）
+- [x] 地图服务商合规：仅腾讯 GL JS；前端无明文 Key；GCJ-02；无 OSM / Google / Mapbox
+- [x] 页面常驻「历史政区与疆域为示意性复原」说明，且页面内可展开「数据来源与许可」
+- [x] 政权并立与异族政权节点标明归属：149 处地点全部有 `regime` 与置信度字段
+- [x] 第三方许可说明齐备：chinese-poetry（MIT）、CHGIS / Hartwell（学术非商用）、DataV GeoJSON（仅本地参照）
+- [x] README 与 LICENSE 已随仓库公开；许可证名称已统一为「史笔诗心 · Poets in the Annals」
+- [x] 未包含任何未经授权的整站复制内容
+- [ ] **上线阻塞项**：将 `index.html` 中 WorkBuddy 本地代理占位符替换为公开站服务端代理地址（见第三节）
+- [ ] **上线阻塞项**：`gh auth refresh -s workflow` 后补入 Pages workflow，并复核 Key 不进入前端
 
 ## 二、仓库与 Pages 配置
 
@@ -32,6 +34,7 @@
 **硬规则：前端永不出现地图 Key。**
 
 - 本地：沿用 WorkBuddy 代理模式（`_TMapSecurityConfig` 指向本地服务）。
+- **上线阻塞项**：当前 `index.html` 中的 `serviceHost` 是 WorkBuddy 沙箱代理占位符（`http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__`）。公开站发布前必须改为同源相对路径 `/_TMapService/`，由服务端代理注入 Key。该占位地址与 `__WB_TMAP_SECRET__` 字样不得随公开站发布。
 - 公开站：改由自建代理转发腾讯地图服务，域名白名单限定为 Pages 域名与自定义域名。
 - 代理层负责注入 Key、校验 Referer、限制 QPS；前端脚本只请求同源 `/_TMapService/` 路径。
 - 上线前用无痕窗口检查 Network 面板，确认请求中不含明文 Key。

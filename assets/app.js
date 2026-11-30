@@ -410,6 +410,11 @@
         (e.confidence === "C" ? " conf-C" : "") + '" data-i="' + i + '">' +
         '<span class="yr">' + esc(e.year) + '</span><span>' + esc(e.title) + "</span></div>";
     }).join("");
+    // 横向站点条：让当前站点保持在可视范围内
+    const activeStop = el.eventList.querySelector(".event-item.active");
+    if (activeStop && typeof activeStop.scrollIntoView === "function") {
+      activeStop.scrollIntoView({ block: "nearest", inline: "center" });
+    }
   }
 
   function bindLeftCommon() {
@@ -460,11 +465,14 @@
       });
     });
     el.mapTag.textContent = "一生 · " + p.name;
+    // 考据规范：置信度「存疑」的节点不落针、不连线
+    const mappable = p.events.filter(function (e) { return (e.confidence || e.conf || "B") !== "存疑"; });
     drawMap(
       p.events.map(function (e, i) {
+        if ((e.confidence || e.conf || "B") === "存疑") return null;
         return { id: "e:" + i, place: e.place, style: i === state.eventIndex ? "red" : "ink" };
-      }),
-      [{ places: p.events.map(function (e) { return e.place; }), style: "red" }],
+      }).filter(Boolean),
+      [{ places: mappable.map(function (e) { return e.place; }), style: "red" }],
       ev.place
     );
   }

@@ -1,11 +1,11 @@
-// History and Poemer 项目进展看板数据
+// Poets in the Annals 项目进展看板数据
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
-  project: "History and Poemer · 史笔诗心",
-  updated: "2026-11-30 17:35",
+  project: "Poets in the Annals · 史笔诗心",
+  updated: "2026-11-30 17:40",
   summary: {
-    total: 31,
-    done: 23,
+    total: 33,
+    done: 25,
     doing: 0,
     todo: 8,
     blocked: 0
@@ -285,9 +285,27 @@ window.KANBAN_DATA = {
       id: "P4-4",
       phase: "P4 人物扩充",
       title: "100 人齐备后再做合规复核",
-      desc: "按用户要求，合规复核推迟到 100 人齐备后。复核通过后补 workflow scope、开 Pages、服务端地图代理 + Referer 白名单。",
+      desc: "本地站合规复核已通过，报告见 docs/COMPLIANCE_REVIEW.md。上线阻塞项：替换地图代理占位符 + 补 workflow scope + 开 Pages。",
       status: "待办",
       owner: "用户 + WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P5-1",
+      phase: "P5 合规与发布",
+      title: "本地站合规复核（地图/数据/版权/隐私）",
+      desc: "100 人后复核完成：地图服务商与 Key、GCJ-02、考据分级、政区归属、第三方许可、版权与隐私全部通过；修复许可证旧英文名、页面许可入口、存疑落针防线。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P5-2",
+      phase: "P5 合规与发布",
+      title: "时间轴移至地图正下方",
+      desc: "时间轴从左栏改为地图下方横向站点条带，当前站点自动滚入可视区；左栏保留纯人物列表。",
+      status: "已完成",
+      owner: "WorkBuddy",
       updated: "2026-11-30"
     }
   ]

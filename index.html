@@ -52,18 +52,7 @@
       </div>
     </div>
     <div id="leftContent"></div>
-    <div class="timeline-box" id="timelineBox">
-      <h3>时间轴</h3>
-      <div class="timeline-row">
-        <button id="btnPrev" title="上一站">‹</button>
-        <input type="range" id="yearRange" min="0" max="9" value="0" step="1">
-        <button id="btnNext" title="下一站">›</button>
-        <button id="btnPlay" title="播放">▶</button>
-      </div>
-      <div class="year-label" id="yearLabel"></div>
-      <div class="event-list" id="eventList"></div>
-    </div>
-    <p class="footer-note">键盘：← → 逐站，空格播放/暂停。点选人物或站点，地图与史笔/诗心双栏同步。</p>
+    <p class="footer-note">点选人物，地图与史笔/诗心双栏同步。← → 逐站，空格播放/暂停。</p>
   </aside>
 
   <section class="map-col">
@@ -71,7 +60,27 @@
       <div id="map"></div>
       <div class="map-tag" id="mapTag">一生 · 李白</div>
     </div>
-    <div class="map-caption" id="mapCaption">历史政区与疆域为示意性复原，不替代严谨测绘成果。仅以文字考据标注当年归属，未绘制未经查证的历史边界。</div>
+    <div class="timeline-box" id="timelineBox">
+      <div class="timeline-head">
+        <h3>时间轴</h3>
+        <div class="timeline-row">
+          <button id="btnPrev" title="上一站">‹</button>
+          <input type="range" id="yearRange" min="0" max="9" value="0" step="1">
+          <button id="btnNext" title="下一站">›</button>
+          <button id="btnPlay" title="播放">▶</button>
+        </div>
+        <div class="year-label" id="yearLabel"></div>
+      </div>
+      <div class="event-list timeline-stops" id="eventList"></div>
+    </div>
+    <div class="map-caption" id="mapCaption">历史政区与疆域为示意性复原，不替代严谨测绘成果。仅以文字考据标注当年归属，未绘制未经查证的历史边界。
+      <details class="license-note">
+        <summary>数据来源与许可</summary>
+        <div>诗词原文以公版古籍与 chinese-poetry（MIT）为底；古文岛、古诗词网仅作生平与创作背景线索，未整站复制。</div>
+        <div>历史政区参考 CHGIS V6 / Hartwell（学术非商用）；现代边界参考阿里云 DataV GeoJSON，仅作本地参照层，非在线底图。</div>
+        <div>代码 MIT；原创文字、考据注释与数据整理 CC BY-NC-SA 4.0。转载请署名「史笔诗心 · Poets in the Annals」。</div>
+      </details>
+    </div>
   </section>
 
   <aside class="panel panel-right">
