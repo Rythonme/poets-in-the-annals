@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History and Poemer · 进展看板</title>
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --panel: #fffdf8;
+      --ink: #2b2823;
+      --muted: #7a746a;
+      --line: #e3ded3;
+      --accent: #a4352b;
+      --accent-soft: #f3e3df;
+      --green: #3f7d5a;
+      --blue: #3d6a8c;
+      --amber: #a9762b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px; background: var(--bg); color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+    }
+    header { max-width: 1400px; margin: 0 auto 20px; }
+    h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .04em; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .stats { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 14px; font-size: 13px; }
+    .stat b { font-size: 18px; margin-left: 6px; }
+    .board { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .col { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-height: 400px; }
+    .col h2 { font-size: 15px; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+    .col h2 span { color: var(--muted); font-weight: normal; }
+    .cards { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .card { border: 1px solid var(--line); border-radius: 6px; padding: 12px; background: #fff; }
+    .card .phase { font-size: 11px; color: var(--accent); letter-spacing: .08em; }
+    .card h3 { font-size: 14px; margin: 6px 0 8px; line-height: 1.45; }
+    .card p { font-size: 12px; color: var(--muted); margin: 0 0 10px; line-height: 1.6; }
+    .card .meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px dashed var(--line); padding-top: 8px; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 11px; }
+    .t-done { background: #e6f2ea; color: var(--green); }
+    .t-doing { background: var(--accent-soft); color: var(--accent); }
+    .t-todo { background: #eef2f6; color: var(--blue); }
+    .t-blocked { background: #f7eede; color: var(--amber); }
+    footer { max-width: 1400px; margin: 18px auto 0; font-size: 12px; color: var(--muted); }
+    @media (max-width: 900px) { .board { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .board { grid-template-columns: 1fr; } body { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="title">项目进展看板</h1>
+    <div class="sub" id="sub"></div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main class="board" id="board"></main>
+  <footer>任务状态变化只需更新 kanban_data.js，刷新本页即可。工作路径：F:\00在研项目\05_Github\History and Poemer</footer>
+
+  <script src="kanban_data.js"></script>
+  <script>
+    const data = window.KANBAN_DATA;
+    const statuses = ["待办", "进行中", "已完成", "阻塞"];
+    const cls = { "待办": "t-todo", "进行中": "t-doing", "已完成": "t-done", "阻塞": "t-blocked" };
+    const stats = [
+      ["总任务", data.summary.total], ["已完成", data.summary.done],
+      ["进行中", data.summary.doing], ["待办", data.summary.todo], ["阻塞", data.summary.blocked]
+    ];
+    document.getElementById("title").textContent = data.project + " · 进展看板";
+    document.getElementById("sub").textContent = "最后更新：" + data.updated;
+    document.getElementById("stats").innerHTML = stats.map(([k, v]) =>
+      `<div class="stat">${k}<b>${v}</b></div>`).join("");
+    document.getElementById("board").innerHTML = statuses.map(st => {
+      const list = data.tasks.filter(t => t.status === st);
+      return `<section class="col">
+        <h2>${st}<span>${list.length} 项</span></h2>
+        <div class="cards">${list.map(t => `
+          <article class="card">
+            <div class="phase">${t.phase} · ${t.id}</div>
+            <h3>${t.title}</h3>
+            <p>${t.desc}</p>
+            <div class="meta"><span class="tag ${cls[st]}">${st}</span><span>${t.owner} · ${t.updated}</span></div>
+          </article>`).join("") || '<div class="card"><p>暂无任务</p></div>'}</div>
+      </section>`;
+    }).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+// 深度补齐批次 2027-02：唐中晚 10 人 + 五代李煜，各补 7 节点
+window.DATA_BATCHES = window.DATA_BATCHES || [];
+window.DATA_BATCHES.push({
+  id: "2027-02",
+  label: "深度补齐 2027-02 · 唐中晚与五代",
+  places: {
+    yangshan:{ancient:"阳山县",modern:"广东清远阳山",regime:"唐·岭南道连州",latlng:[24.47,112.70],confidence:"B",note:"韩愈贬阳山令，坐标约。"},
+    caizhou:{ancient:"蔡州汝南",modern:"河南驻马店汝南",regime:"唐·河南道蔡州",latlng:[33.35,114.36],confidence:"B",note:"韩愈参与平淮西之役，蔡州为淮西镇治所。"},
+    zhenzhou:{ancient:"镇州真定",modern:"河北石家庄正定",regime:"唐·河北道镇州",latlng:[38.15,114.57],confidence:"A",note:"韩愈奉命宣抚镇州，坐标约。"},
+    chizhou:{ancient:"池州秋浦",modern:"安徽池州",regime:"唐·江南西道池州",latlng:[30.66,117.49],confidence:"B",note:"杜牧任池州刺史。"},
+    jiangling_guang:{ancient:"江陵府",modern:"湖北荆州",regime:"唐·山南东道江陵府",latlng:[30.33,112.24],confidence:"A",note:"元稹贬江陵士曹参军。"},
+    yuezhou:{ancient:"越州会稽",modern:"浙江绍兴",regime:"唐·江南东道越州",latlng:[30.00,120.58],confidence:"A",note:"元稹任浙东观察使，治越州。"},
+    heyang_gu:{ancient:"河阳军",modern:"河南焦作孟州",regime:"唐·河南府河阳军",latlng:[34.83,112.63],confidence:"B",note:"令狐楚镇河阳，李商隐受知于此。"},
+    xuzhou_gu:{ancient:"徐州彭城",modern:"江苏徐州",regime:"唐·河南道徐州",latlng:[34.26,117.18],confidence:"A",note:"李商隐、杜牧均曾入徐州幕。"},
+    fangcheng:{ancient:"方城县",modern:"河南南阳方城",regime:"唐·山南东道唐州",latlng:[33.15,112.95],confidence:"C",note:"温庭筠贬方城尉，故址有争议。"}
+  },
+  patches: [
+    {personId:"bai_juyi",events:[
+      {id:"bjy04",year:800,era:"贞元十六年",place:"changan",title:"进士及第，赋得古原草",hist:"居易进士及第，授秘书省校书郎。",src:"《新唐书·白居易传》",work:{t:"赋得古原草送别",y:788,text:"野火烧不尽，春风吹又生。",bg:"少年应考习作，早年名作，年份早于进士第。"},motifs:[],moods:["欣喜"],conf:"B",refs:["《新唐书·白居易传》","《白氏长庆集》"],note:"作品年份据年谱。"},
+      {id:"bjy05",year:806,era:"元和元年",place:"changan",title:"任翰林学士，作新乐府",hist:"居易为翰林学士，数上疏言事。",src:"《新唐书·白居易传》",work:{t:"新乐府·卖炭翁",y:809,text:"可怜身上衣正单，心忧炭贱愿天寒。",bg:"新乐府五十首之一，反映民生疾苦。"},motifs:[],moods:["愤懑"],conf:"A",refs:["《新唐书·白居易传》","《白氏长庆集》"],note:"新乐府组诗年份约。"},
+      {id:"bjy06",year:822,era:"长庆二年",place:"hangzhou",title:"出为杭州刺史",hist:"居易出为杭州刺史，筑堤捍湖。",src:"《新唐书·白居易传》",work:{t:"钱塘湖春行",y:823,text:"几处早莺争暖树，谁家新燕啄春泥。",bg:"杭州刺史任内游西湖所作。"},motifs:[],moods:["欣喜"],conf:"A",refs:["《新唐书·白居易传》","《白氏长庆集》"],note:"白堤遗迹与诗中湖山相照。"},
+      {id:"bjy07",year:825,era:"宝历元年",place:"suzhou",title:"任苏州刺史",hist:"居易历杭、苏二州刺史，皆有政绩。",src:"《新唐书·白居易传》",work:null,motifs:[],moods:[],conf:"B",refs:["《新唐书·白居易传》"],note:"苏州刺史任期不长。"},
+      {id:"bjy08",year:829,era:"大和三年",place:"luoyang",title:"归洛阳，任太子宾客",hist:"居易以疾归洛，为太子宾客分司东都。",src:"《新唐书·白居易传》",work:null,motifs:["归隐"],moods:[],conf:"A",refs:["《新唐书·白居易传》"],note:"此后长居洛阳。"},
+      {id:"bjy09",year:838,era:"开成三年",place:"luoyang",title:"香山居士，醉吟自适",hist:"居易晚岁以诗酒自娱，号香山居士。",src:"《新唐书·白居易传》",work:{t:"问刘十九",y:838,text:"晚来天欲雪，能饮一杯无？",bg:"洛阳闲居时期小诗，写晚岁从容。"},motifs:["归隐"],moods:["超脱"],conf:"C",refs:["《白氏长庆集》"],note:"作品年份据年谱。"},
+      {id:"bjy10",year:845,era:"会昌五年",place:"luoyang",title:"致仕，卒于洛阳",hist:"会昌初致仕，卒，年七十五，谥曰文。",src:"《新唐书·白居易传》",work:null,motifs:["归隐"],moods:[],conf:"A",refs:["《新唐书·白居易传》"],note:"与 bjy03 卒年节点互为补充。"}
+    ]},
+    {personId:"han_yu",events:[
+      {id:"hy04",year:792,era:"贞元八年",place:"changan",title:"进士及第",hist:"愈进士及第，才名益盛。",src:"《新唐书·韩愈传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·韩愈传》"],note:"史传明文。"},
+      {id:"hy05",year:796,era:"贞元十二年",place:"bianzhou",title:"入汴州幕府",hist:"愈为汴州观察推官。",src:"《新唐书·韩愈传》",work:null,motifs:[],moods:[],conf:"B",refs:["《新唐书·韩愈传》"],note:"汴州今河南开封。"},
+      {id:"hy06",year:803,era:"贞元十九年",place:"changan",title:"任四门博士，作师说",hist:"愈为四门博士，作师说以明道。",src:"《新唐书·韩愈传》",work:{t:"师说",y:802,text:"师者，所以传道受业解惑也。",bg:"古文运动名篇，倡导尊师重道。"},motifs:[],moods:["愤懑"],conf:"B",refs:["《新唐书·韩愈传》","《昌黎先生集》"],note:"年份据年谱。"},
+      {id:"hy07",year:803,era:"贞元十九年",place:"yangshan",title:"贬阳山令",hist:"愈以言事贬阳山令。",src:"《新唐书·韩愈传》",work:null,motifs:["贬谪"],moods:["愤懑"],conf:"A",refs:["《新唐书·韩愈传》"],note:"阳山今属广东清远。"},
+      {id:"hy08",year:817,era:"元和十二年",place:"caizhou",title:"从裴度平淮西",hist:"愈从裴度讨淮西，以功迁刑部侍郎。",src:"《新唐书·韩愈传》",work:null,motifs:["离乱"],moods:[],conf:"A",refs:["《新唐书·韩愈传》"],note:"蔡州为淮西镇治所。"},
+      {id:"hy09",year:821,era:"长庆元年",place:"zhenzhou",title:"宣抚镇州，单车见叛将",hist:"镇州乱，愈奉命宣抚，单车入城。",src:"《新唐书·韩愈传》",work:null,motifs:["离乱"],moods:["旷达"],conf:"A",refs:["《新唐书·韩愈传》"],note:"史传明文，见其胆识。"},
+      {id:"hy10",year:823,era:"长庆三年",place:"changan",title:"任京兆尹，卒于长安",hist:"愈为京兆尹，卒，赠礼部尚书，谥曰文。",src:"《新唐书·韩愈传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·韩愈传》"],note:"与 hy03 卒年节点互补。"}
+    ]},
+    {personId:"liu_zongyuan",events:[
+      {id:"lzy04",year:793,era:"贞元九年",place:"changan",title:"进士及第",hist:"宗元进士及第，授校书郎。",src:"《旧唐书·柳宗元传》",work:null,motifs:[],moods:[],conf:"A",refs:["《旧唐书·柳宗元传》"],note:"史传明文。"},
+      {id:"lzy05",year:803,era:"贞元十九年",place:"changan",title:"任监察御史",hist:"宗元为监察御史，与刘禹锡等交游。",src:"《旧唐书·柳宗元传》",work:null,motifs:["交游"],moods:[],conf:"B",refs:["《旧唐书·柳宗元传》"],note:"与刘禹锡同御史台。"},
+      {id:"lzy06",year:805,era:"永贞元年",place:"changan",title:"参与永贞革新",hist:"宗元与王叔文等谋议朝政，锐意改革。",src:"《旧唐书·柳宗元传》",work:null,motifs:[],moods:["欣喜"],conf:"A",refs:["《旧唐书·柳宗元传》"],note:"革新仅百余日即失败。"},
+      {id:"lzy07",year:807,era:"元和二年",place:"yongzhou",title:"永州起步，始作山水游记",hist:"宗元贬永州，寓居佛寺，以山水自遣。",src:"《旧唐书·柳宗元传》",work:null,motifs:["贬谪"],moods:["孤寂"],conf:"B",refs:["《旧唐书·柳宗元传》"],note:"永州十年文学高产。"},
+      {id:"lzy08",year:810,era:"元和五年",place:"yongzhou",title:"筑愚溪，作永州八记",hist:"宗元爱其地，名其溪曰愚溪。",src:"《旧唐书·柳宗元传》",work:{t:"永州八记·钴鉧潭记",y:810,text:"其声如鸣环，心乐之。",bg:"永州山水游记，借幽景写逐臣之思。"},motifs:["贬谪"],moods:["孤寂"],conf:"B",refs:["《柳河东集》"],note:"八记年份约。"},
+      {id:"lzy09",year:815,era:"元和十年",place:"liuzhou",title:"徙柳州刺史",hist:"宗元徙柳州刺史，治理有惠政。",src:"《旧唐书·柳宗元传》",work:{t:"登柳州城楼寄漳汀封连四州",y:815,text:"共来百越文身地，犹自音书滞一乡。",bg:"柳州贬所寄友之作，写同贬诸人境况。"},motifs:["贬谪"],moods:["悲怆"],conf:"A",refs:["《旧唐书·柳宗元传》","《柳河东集》"],note:"史传与诗集互证。"},
+      {id:"lzy10",year:818,era:"元和十三年",place:"liuzhou",title:"病中别弟，卒于柳州",hist:"宗元卒于柳州，年四十七。",src:"《旧唐书·柳宗元传》",work:{t:"别舍弟宗一",y:815,text:"一身去国六千里，万死投荒十二年。",bg:"柳州送别从弟之作，概括其贬谪生涯。"},motifs:["贬谪","送别"],moods:["悲怆"],conf:"B",refs:["《柳河东集》"],note:"卒年史传明文，作品年略早。"}
+    ]},
+    {personId:"liu_yuxi",events:[
+      {id:"lyx04",year:793,era:"贞元九年",place:"changan",title:"与柳宗元同榜进士",hist:"禹锡进士及第，与柳宗元同年。",src:"《新唐书·刘禹锡传》",work:null,motifs:["交游"],moods:[],conf:"A",refs:["《新唐书·刘禹锡传》"],note:"同年关系为异途同世比较的控制变量。"},
+      {id:"lyx05",year:815,era:"元和十年",place:"langzhou",title:"作陋室铭",hist:"禹锡贬朗州，以文章自适。",src:"《新唐书·刘禹锡传》",work:{t:"陋室铭",y:815,text:"斯是陋室，惟吾德馨。",bg:"朗州贬所自况之作，年份据年谱。"},motifs:["贬谪"],moods:["旷达"],conf:"C",refs:["《刘宾客集》"],note:"作品年份有争议。"},
+      {id:"lyx06",year:821,era:"长庆元年",place:"baidicheng",title:"任夔州刺史，作竹枝词",hist:"禹锡任夔州刺史，依巴渝民歌作竹枝词。",src:"《新唐书·刘禹锡传》",work:{t:"竹枝词二首·其一",y:822,text:"东边日出西边雨，道是无晴却有晴。",bg:"夔州任内学习巴渝民歌所作。"},motifs:["贬谪"],moods:["欣喜"],conf:"A",refs:["《新唐书·刘禹锡传》","《刘宾客集》"],note:"夔州治白帝城。"},
+      {id:"lyx07",year:824,era:"长庆四年",place:"hezhou_wujiang",title:"任和州刺史",hist:"禹锡历夔、和二州刺史。",src:"《新唐书·刘禹锡传》",work:null,motifs:["贬谪"],moods:[],conf:"B",refs:["《新唐书·刘禹锡传》"],note:"和州今安徽和县。"},
+      {id:"lyx08",year:828,era:"大和二年",place:"changan",title:"任太子宾客",hist:"禹锡入朝为太子宾客，加紫金光禄大夫。",src:"《新唐书·刘禹锡传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·刘禹锡传》"],note:"史传明文。"},
+      {id:"lyx09",year:836,era:"开成元年",place:"luoyang",title:"与白居易唱和洛中",hist:"禹锡与白居易唱和，时称刘白。",src:"《新唐书·刘禹锡传》",work:{t:"酬乐天扬州初逢席上见赠",y:826,text:"沉舟侧畔千帆过，病树前头万木春。",bg:"扬州席上答白居易，早于洛中唱和。"},motifs:["交游"],moods:["旷达"],conf:"B",refs:["《刘宾客集》"],note:"作品年份早于节点。"},
+      {id:"lyx10",year:841,era:"会昌元年",place:"luoyang",title:"卒于洛阳",hist:"禹锡以正三品致仕，卒，年七十二。",src:"《新唐书·刘禹锡传》",work:null,motifs:["归隐"],moods:[],conf:"A",refs:["《新唐书·刘禹锡传》"],note:"史传明文。"}
+    ]},
+    {personId:"yuan_zhen",events:[
+      {id:"yz04",year:793,era:"贞元九年",place:"changan",title:"举明经及第",hist:"稹举明经及第，授校书郎。",src:"《新唐书·元稹传》",work:null,motifs:[],moods:[],conf:"B",refs:["《新唐书·元稹传》"],note:"登科年份据年谱。"},
+      {id:"yz05",year:802,era:"贞元十八年",place:"changan",title:"任校书郎，与白居易定交",hist:"稹与居易同校书郎，唱和甚多。",src:"《新唐书·元稹传》",work:null,motifs:["交游"],moods:[],conf:"B",refs:["《新唐书·元稹传》"],note:"元白定交年份据年谱。"},
+      {id:"yz06",year:806,era:"元和元年",place:"jiangling_guang",title:"贬江陵士曹参军",hist:"稹坐言事，贬江陵士曹参军。",src:"《新唐书·元稹传》",work:null,motifs:["贬谪"],moods:["愤懑"],conf:"A",refs:["《新唐书·元稹传》"],note:"江陵今湖北荆州。"},
+      {id:"yz07",year:809,era:"元和四年",place:"changan",title:"任监察御史，弹劾权贵",hist:"稹为监察御史，举劾不避权贵。",src:"《新唐书·元稹传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·元稹传》"],note:"史传明文。"},
+      {id:"yz08",year:818,era:"元和十三年",place:"baidicheng",title:"任夔州刺史，赋悼亡",hist:"稹徙夔州刺史。",src:"《新唐书·元稹传》",work:{t:"离思五首·其四",y:811,text:"曾经沧海难为水，除却巫山不是云。",bg:"悼亡妻韦丛之作，早于夔州任。"},motifs:["悼亡"],moods:["悲怆"],conf:"B",refs:["《元氏长庆集》"],note:"作品年份早于节点。"},
+      {id:"yz09",year:822,era:"长庆二年",place:"yuezhou",title:"任浙东观察使",hist:"稹为浙东观察使，治越州。",src:"《新唐书·元稹传》",work:null,motifs:[],moods:[],conf:"B",refs:["《新唐书·元稹传》"],note:"越州今浙江绍兴。"},
+      {id:"yz10",year:829,era:"大和三年",place:"changan",title:"任尚书左丞，卒于武昌",hist:"稹入为尚书左丞，后出镇武昌，卒。",src:"《新唐书·元稹传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·元稹传》"],note:"节点落长安以标其入朝。"}
+    ]},
+    {personId:"li_shangyin",events:[
+      {id:"lsy04",year:829,era:"大和三年",place:"heyang_gu",title:"受知于令狐楚",hist:"令狐楚镇河阳，以所业文干之，楚深礼之。",src:"《新唐书·李商隐传》",work:null,motifs:["交游"],moods:[],conf:"A",refs:["《新唐书·李商隐传》"],note:"史传明文。"},
+      {id:"lsy05",year:837,era:"开成二年",place:"changan",title:"进士及第",hist:"商隐登进士第，授校书郎。",src:"《新唐书·李商隐传》",work:null,motifs:[],moods:["欣喜"],conf:"A",refs:["《新唐书·李商隐传》"],note:"史传明文。"},
+      {id:"lsy06",year:839,era:"开成四年",place:"heyang_gu",title:"入王茂元幕，卷入党争",hist:"茂元爱其才，以女妻之，然茂元为李党，商隐由此见疑。",src:"《新唐书·李商隐传》",work:null,motifs:["交游"],moods:["怅惘"],conf:"B",refs:["《新唐书·李商隐传》"],note:"牛李党争为其一生困局。"},
+      {id:"lsy07",year:842,era:"会昌二年",place:"changan",title:"任秘书省正字",hist:"商隐为秘书省正字，久不迁调。",src:"《李商隐年谱》",work:null,motifs:[],moods:["怅惘"],conf:"B",refs:["《李商隐年谱》"],note:"任职年份据年谱。"},
+      {id:"lsy08",year:845,era:"会昌五年",place:"xiangyang",title:"游襄阳，入幕府",hist:"商隐屡为幕府，辗转荆州、襄阳。",src:"《李商隐年谱》",work:null,motifs:["壮游"],moods:[],conf:"C",refs:["《李商隐年谱》"],note:"幕府行踪据年谱。"},
+      {id:"lsy09",year:854,era:"大中八年",place:"xuzhou_gu",title:"入徐州幕",hist:"商隐晚年依幕府以居。",src:"《李商隐年谱》",work:null,motifs:["交游"],moods:[],conf:"C",refs:["《李商隐年谱》"],note:"幕府年份据年谱。"},
+      {id:"lsy10",year:857,era:"大中十一年",place:"changan",title:"赋锦瑟，卒于郑州",hist:"商隐以才名，徘徊幕府，竟不获进用。",src:"《新唐书·李商隐传》",work:{t:"锦瑟",y:857,text:"此情可待成追忆，只是当时已惘然。",bg:"晚年无题式名篇，作年有争议。"},motifs:[],moods:["怅惘"],conf:"C",refs:["《李义山诗集》"],note:"作品作年聚讼不一。"}
+    ]},
+    {personId:"du_mu",events:[
+      {id:"dm04",year:823,era:"长庆三年",place:"changan",title:"进士及第",hist:"牧进士及第，授校书郎。",src:"《新唐书·杜牧传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·杜牧传》"],note:"史传明文。"},
+      {id:"dm05",year:827,era:"大和元年",place:"xuzhou_gu",title:"入沈传师幕府",hist:"牧为沈传师幕僚。",src:"《新唐书·杜牧传》",work:null,motifs:["交游"],moods:[],conf:"B",refs:["《新唐书·杜牧传》"],note:"徐州幕府据年谱。"},
+      {id:"dm06",year:829,era:"大和三年",place:"nanchang",title:"入江西观察使幕",hist:"牧随沈传师至洪州。",src:"《杜牧年谱》",work:{t:"题乌江亭",y:840,text:"江东子弟多才俊，卷土重来未可知。",bg:"史论式七绝，年份据年谱。"},motifs:["壮游"],moods:["旷达"],conf:"C",refs:["《樊川文集》"],note:"作品年份晚于节点。"},
+      {id:"dm07",year:833,era:"大和七年",place:"changan",title:"任监察御史，分司东都",hist:"牧为监察御史，分司东都。",src:"《新唐书·杜牧传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·杜牧传》"],note:"史传明文。"},
+      {id:"dm08",year:842,era:"会昌二年",place:"huangzhou",title:"任黄州刺史，赋赤壁",hist:"牧出为黄州刺史。",src:"《新唐书·杜牧传》",work:{t:"赤壁",y:842,text:"东风不与周郎便，铜雀春深锁二乔。",bg:"黄州任内过赤壁矶所作史论诗。"},motifs:["贬谪"],moods:["怅惘"],conf:"A",refs:["《新唐书·杜牧传》","《樊川文集》"],note:"黄州赤壁非赤壁之战故地，诗系借题。"},
+      {id:"dm09",year:848,era:"大中二年",place:"chizhou",title:"任池州刺史，作清明",hist:"牧迁池州刺史。",src:"《新唐书·杜牧传》",work:{t:"清明",y:848,text:"借问酒家何处有，牧童遥指杏花村。",bg:"池州任内所作，年份据年谱。"},motifs:[],moods:["怅惘"],conf:"C",refs:["《樊川文集》"],note:"作品归属与年份有争议。"},
+      {id:"dm10",year:851,era:"大中五年",place:"changan",title:"入朝任中书舍人",hist:"牧入为司勋员外郎，迁中书舍人。",src:"《新唐书·杜牧传》",work:null,motifs:[],moods:[],conf:"A",refs:["《新唐书·杜牧传》"],note:"次年卒于长安。"}
+    ]},
+    {personId:"li_he",events:[
+      {id:"lh04",year:806,era:"元和元年",place:"fuchang",title:"昌谷读书，苦吟不辍",hist:"贺少有才名，苦吟不息。",src:"《唐才子传》",work:null,motifs:["归隐"],moods:[],conf:"C",refs:["《唐才子传》"],note:"少年读书年份据年谱。"},
+      {id:"lh05",year:810,era:"元和五年",place:"changan",title:"入京，以父讳被阻于试",hist:"贺举进士，有毁之者曰父名晋肃，子不得举进士。",src:"《新唐书·李贺传》",work:null,motifs:[],moods:["愤懑"],conf:"B",refs:["《新唐书·李贺传》"],note:"避讳之争为其生平关键。"},
+      {id:"lh06",year:811,era:"元和六年",place:"changan",title:"赋李凭箜篌引",hist:"贺以乐府歌行名世。",src:"《唐才子传》",work:{t:"李凭箜篌引",y:811,text:"女娲炼石补天处，石破天惊逗秋雨。",bg:"长安听箜篌演奏所作，奇崛风格代表。"},motifs:[],moods:["旷达"],conf:"B",refs:["《昌谷集》"],note:"年份据年谱。"},
+      {id:"lh07",year:812,era:"元和七年",place:"changan",title:"任奉礼郎",hist:"贺为奉礼郎，居京数年。",src:"《新唐书·李贺传》",work:null,motifs:[],moods:[],conf:"B",refs:["《新唐书·李贺传》"],note:"任职年份据年谱。"},
+      {id:"lh08",year:814,era:"元和九年",place:"fuchang",title:"辞官归昌谷",hist:"贺以病辞官，归昌谷。",src:"《李贺年谱》",work:null,motifs:["归隐"],moods:["怅惘"],conf:"B",refs:["《李贺年谱》"],note:"归里年份据年谱。"},
+      {id:"lh09",year:815,era:"元和十年",place:"luoyang",title:"游洛阳，赋秋来",hist:"贺尝游洛阳，所作多幽冷。",src:"《李贺年谱》",work:{t:"秋来",y:815,text:"秋坟鬼唱鲍家诗，恨血千年土中碧。",bg:"昌谷、洛阳间所作，写才士不遇之悲。"},motifs:[],moods:["悲怆"],conf:"C",refs:["《昌谷集》"],note:"游历年份据年谱。"},
+      {id:"lh10",year:816,era:"元和十一年",place:"fuchang",title:"卒于昌谷，年仅二十七",hist:"贺亦以是卒，年二十四。",src:"《新唐书·李贺传》",work:{t:"神弦曲",y:816,text:"百年老鸮成木魅，笑声碧火巢中起。",bg:"晚年幽冥题材代表作，年份约。"},motifs:[],moods:["悲怆"],conf:"C",refs:["《昌谷集》"],note:"卒年二十四、二十七两说并存。"}
+    ]},
+    {personId:"wei_yingwu",events:[
+      {id:"wyw04",year:754,era:"天宝十三载",place:"changan",title:"以三卫郎事明皇",hist:"应物少以三卫郎事明皇。",src:"《唐才子传》",work:null,motifs:[],moods:[],conf:"B",refs:["《唐才子传》"],note:"早年任侠，后折节读书。"},
+      {id:"wyw05",year:762,era:"宝应元年",place:"changan",title:"折节读书，屡任京职",hist:"应物后折节读书，历任京兆府功曹。",src:"《唐才子传》",work:null,motifs:[],moods:[],conf:"B",refs:["《唐才子传》"],note:"转变年份据年谱。"},
+      {id:"wyw06",year:776,era:"大历十一年",place:"luoyang",title:"任洛阳丞",hist:"应物为洛阳丞。",src:"《唐才子传》",work:null,motifs:[],moods:[],conf:"B",refs:["《唐才子传》"],note:"洛阳丞任期据年谱。"},
+      {id:"wyw07",year:780,era:"建中元年",place:"changan",title:"任京兆府功曹",hist:"应物为京兆府功曹，后出为滁州。",src:"《唐才子传》",work:null,motifs:[],moods:[],conf:"B",refs:["《唐才子传》"],note:"史传脉络清晰。"},
+      {id:"wyw08",year:787,era:"贞元三年",place:"suzhou",title:"任苏州刺史",hist:"应物为苏州刺史，清廉爱民。",src:"《唐才子传》",work:null,motifs:[],moods:[],conf:"B",refs:["《唐才子传》"],note:"世称韦苏州。"},
+      {id:"wyw09",year:789,era:"贞元五年",place:"suzhou",title:"作观田家，悯农事",hist:"应物诗多写田家疾苦。",src:"《韦苏州集》",work:{t:"观田家",y:789,text:"雨中禁火空斋冷，江上流莺独坐听。",bg:"苏州任内关心农事之作，年份约。"},motifs:[],moods:["孤寂"],conf:"C",refs:["《韦苏州集》"],note:"作品年份据年谱。"},
+      {id:"wyw10",year:791,era:"贞元七年",place:"suzhou",title:"罢官，卒于苏州",hist:"应物罢苏州刺史，卒。",src:"《唐才子传》",work:null,motifs:["归隐"],moods:[],conf:"B",refs:["《唐才子传》"],note:"与 wyw03 卒年节点互补。"}
+    ]},
+    {personId:"wen_tingyun",events:[
+      {id:"wtg04",year:830,era:"大和四年",place:"changan",title:"入京应试，屡试不第",hist:"庭筠才思敏捷，然行为不检，屡试不第。",src:"《旧唐书·温庭筠传》",work:null,motifs:[],moods:["怅惘"],conf:"B",refs:["《旧唐书·温庭筠传》"],note:"应试年份据年谱。"},
+      {id:"wtg05",year:840,era:"开成五年",place:"xiangyang",title:"游襄阳，赋新声",hist:"庭筠漫游江淮荆襄，以词名世。",src:"《温庭筠年谱》",work:null,motifs:["壮游"],moods:[],conf:"C",refs:["《温庭筠年谱》"],note:"游历年份据年谱。"},
+      {id:"wtg06",year:847,era:"大中元年",place:"jiangling",title:"游江陵，与友人唱和",hist:"庭筠客游江陵。",src:"《温庭筠年谱》",work:null,motifs:["交游"],moods:[],conf:"C",refs:["《温庭筠年谱》"],note:"行踪据年谱。"},
+      {id:"wtg07",year:850,era:"大中四年",place:"changan",title:"词名初盛，花间体成",hist:"庭筠词多写闺情，开五代花间之风。",src:"《旧唐书·温庭筠传》",work:{t:"菩萨蛮·小山重叠金明灭",y:850,text:"小山重叠金明灭，鬓云欲度香腮雪。",bg:"花间词代表作，作年仅为约数。"},motifs:[],moods:["怅惘"],conf:"C",refs:["《花间集》"],note:"词作年份不可确考。"},
+      {id:"wtg08",year:854,era:"大中八年",place:"xuzhou_gu",title:"入徐州幕",hist:"庭筠尝为幕府僚属。",src:"《温庭筠年谱》",work:null,motifs:["交游"],moods:[],conf:"C",refs:["《温庭筠年谱》"],note:"幕府年份据年谱。"},
+      {id:"wtg09",year:858,era:"大中十二年",place:"fangcheng",title:"贬方城尉",hist:"庭筠贬方城尉。",src:"《旧唐书·温庭筠传》",work:null,motifs:["贬谪"],moods:["愤懑"],conf:"C",refs:["《旧唐书·温庭筠传》"],note:"方城故址有争议，坐标待考。"},
+      {id:"wtg10",year:862,era:"咸通三年",place:"changan",title:"任国子助教，卒于长安",hist:"咸通中，为国子助教，卒。",src:"《旧唐书·温庭筠传》",work:null,motifs:[],moods:[],conf:"B",refs:["《旧唐书·温庭筠传》"],note:"卒年有异说。"}
+    ]},
+    {personId:"li_yu",events:[
+      {id:"ly04",year:954,era:"显德元年",place:"jinling_nantang",title:"继位为南唐国主",hist:"煜嗣位，为南唐国主。",src:"《新五代史·南唐世家》",work:null,motifs:[],moods:[],conf:"A",refs:["《新五代史·南唐世家》"],note:"南唐仍奉后周、宋正朔。"},
+      {id:"ly05",year:961,era:"建隆二年",place:"jinling_nantang",title:"金陵崇文，词风初成",hist:"煜好读书，善属文，尤工词。",src:"《新五代史·南唐世家》",work:null,motifs:[],moods:[],conf:"B",refs:["《新五代史·南唐世家》"],note:"在位期间南唐国力日衰。"},
+      {id:"ly06",year:964,era:"乾德二年",place:"jinling_nantang",title:"大周后卒，赋悼诗",hist:"煜悼后，辞甚哀。",src:"《南唐二主词》",work:{t:"悼诗",y:964,text:"感遇伤怀，不能自已。",bg:"悼亡之作，原辞传世不一。"},motifs:["悼亡"],moods:["悲怆"],conf:"C",refs:["《南唐二主词》"],note:"作品文本与年份有异说。"},
+      {id:"ly07",year:970,era:"开宝三年",place:"jinling_nantang",title:"宋师压境，忧惧日深",hist:"宋屡遣使谕煜入朝，煜称疾不行。",src:"《新五代史·南唐世家》",work:null,motifs:["离乱"],moods:["怅惘"],conf:"A",refs:["《新五代史·南唐世家》"],note:"亡国前夜的政治僵局。"},
+      {id:"ly08",year:975,era:"开宝八年",place:"bianjing",title:"城破被俘，北上汴京",hist:"煜遣使奉表降，江南平，煜被俘北上。",src:"《新五代史·南唐世家》",work:null,motifs:["离乱"],moods:["悲怆"],conf:"A",refs:["《新五代史·南唐世家》"],note:"节点与 ly02 故国节点相对。"},
+      {id:"ly09",year:976,era:"太平兴国元年",place:"bianjing",title:"封违命侯，幽居汴京",hist:"宋太宗封煜为违命侯。",src:"《新五代史·南唐世家》",work:null,motifs:["贬谪"],moods:["孤寂"],conf:"B",refs:["《新五代史·南唐世家》"],note:"封号带有羞辱意味。"},
+      {id:"ly10",year:977,era:"太平兴国二年",place:"bianjing",title:"赋相见欢，故国不堪回首",hist:"煜词多写故国之思。",src:"《南唐二主词》",work:{t:"相见欢·无言独上西楼",y:977,text:"剪不断，理还乱，是离愁。别是一般滋味在心头。",bg:"汴京幽居时期所作，写亡国离愁。"},motifs:["离乱"],moods:["悲怆"],conf:"B",refs:["《南唐二主词》"],note:"词作年份据年谱。"}
+    ]}
+  ]
+});

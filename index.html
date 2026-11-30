@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>史笔诗心 · History and Poemer</title>
+<link rel="stylesheet" href="assets/style.css">
+<script type="text/javascript">
+  window._TMapSecurityConfig = {
+    serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
+  };
+</script>
+<script src="https://map.qq.com/api/gljs?v=1.exp"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <h1>史笔诗心</h1>
+    <span class="slogan">史书寥寥几笔，诗人波澜一生</span>
+  </div>
+  <nav class="views" id="views">
+    <button class="view-btn active" data-view="life">一生</button>
+    <button class="view-btn" data-view="place">一地</button>
+    <button class="view-btn" data-view="time">一时</button>
+    <button class="view-btn" data-view="compare">对照</button>
+  </nav>
+</header>
+
+<main class="layout">
+  <aside class="panel panel-left">
+    <h2 id="leftTitle">人物</h2>
+    <div id="leftContent"></div>
+    <div class="timeline-box" id="timelineBox">
+      <h3>时间轴</h3>
+      <div class="timeline-row">
+        <button id="btnPrev" title="上一站">‹</button>
+        <input type="range" id="yearRange" min="0" max="9" value="0" step="1">
+        <button id="btnNext" title="下一站">›</button>
+        <button id="btnPlay" title="播放">▶</button>
+      </div>
+      <div class="year-label" id="yearLabel"></div>
+      <div class="event-list" id="eventList"></div>
+    </div>
+    <p class="footer-note">键盘：← → 逐站，空格播放/暂停。点击站点可定位地图与双栏卡片。</p>
+  </aside>
+
+  <section class="map-wrap">
+    <div id="map"></div>
+    <div class="map-tag" id="mapTag">一生 · 李白</div>
+    <div class="map-caption" id="mapCaption">历史政区与疆域为示意性复原，不替代严谨测绘成果。本样板仅以文字考据标注当年归属，未绘制未经查证的历史边界。</div>
+  </section>
+
+  <aside class="panel panel-right">
+    <div id="rightContent"></div>
+  </aside>
+</main>
+
+<script src="assets/config.js"></script>
+<script src="assets/data-places.js"></script>
+<script src="assets/data-persons.js"></script>
+<script src="assets/data-comparisons.js"></script>
+<script src="assets/data-batch-2026-12.js"></script>
+<script src="assets/data-batch-2027-01.js"></script>
+<script src="assets/data-batch-2027-02.js"></script>
+<script src="assets/data-batch-2027-03.js"></script>
+<script src="assets/data-batch-2027-04.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

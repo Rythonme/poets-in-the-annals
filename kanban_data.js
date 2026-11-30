@@ -1,0 +1,258 @@
+// History and Poemer 项目进展看板数据
+// 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
+window.KANBAN_DATA = {
+  project: "History and Poemer · 史笔诗心",
+  updated: "2026-11-30 16:56",
+  summary: {
+    total: 27,
+    done: 19,
+    doing: 0,
+    todo: 8,
+    blocked: 0
+  },
+  tasks: [
+    {
+      id: "P0-1",
+      phase: "P0 立项",
+      title: "检索同类项目，判断是否撞车",
+      desc: "三线检索完成。结论：外部撞车严重，需差异化定位。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P0-2",
+      phase: "P0 立项",
+      title: "拟定差异化设计方案 v0.1",
+      desc: "确定「史笔—诗心」定位与数据模型、技术架构、路线图。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P0-3",
+      phase: "P0 立项",
+      title: "用户拍板四项决策",
+      desc: "已确认：转向史笔诗心 / 一期 30 人 / 本地站先行并规划公开站 / 历史地图须考据 / 四象限比较。",
+      status: "已完成",
+      owner: "用户",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P0-4",
+      phase: "P0 立项",
+      title: "升级设计方案至 v0.2",
+      desc: "新增全局逻辑架构、四象限比较体系、历史政区考据 SOP、30 人名单、双阶段发布路径。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P0-5",
+      phase: "P0 立项",
+      title: "确认 30 人名单与母题标签体系",
+      desc: "用户已同意 30 人名单（含王国维、秋瑾）与母题标签体系；后续扩展至 40 人。",
+      status: "已完成",
+      owner: "用户",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P1-1",
+      phase: "P1 样板批",
+      title: "历史政区考据 SOP 落地与样例",
+      desc: "已在 30 个节点中落实 A/B/C 分级、出处与当年政区文字考据；未绘制未经查证的历史边界。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P1-2",
+      phase: "P1 样板批",
+      title: "建立 3 人样板数据（李白/杜甫/苏轼 × 10 节点）",
+      desc: "李白、杜甫、苏轼各 10 节点，共 30 个；字段含史笔句、作品、出处、置信度与异说。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P1-3",
+      phase: "P1 样板批",
+      title: "搭建静态站骨架与腾讯地图底图",
+      desc: "零构建静态站已建；腾讯 GL JS 代理模式无前端 Key；DataV 边界暂未绘制。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P1-4",
+      phase: "P1 样板批",
+      title: "实现史笔—诗心双栏对读组件",
+      desc: "左史书原文、右同期作品，点击反向定位地图站点。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P1-5",
+      phase: "P1 样板批",
+      title: "实现时间轴逐站播放与深链",
+      desc: "键盘控制、空格播放、四视角切换与 URL 深链均已实现。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-1",
+      phase: "P2 一期 30 人",
+      title: "完成 30 人约 300–450 个事件锚点",
+      desc: "分四批生产，每批过考据复核；A/B 级占比目标 ≥80%。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-2",
+      phase: "P2 一期 30 人",
+      title: "实现四象限比较体系",
+      desc: "8 条比较已上线，覆盖四象限；控制变量 + 母题纽带 + 数量上限均已落实。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-3",
+      phase: "P2 一期 30 人",
+      title: "实现一地/一时视角与情绪曲线",
+      desc: "地点切片、年份切片、情绪标签时序图；四视角联动不错位。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-4",
+      phase: "P2 一期 30 人",
+      title: "接入全唐诗宋词检索底库",
+      desc: "chinese-poetry 公有领域语料；分片加载，不强制落点。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-5",
+      phase: "P2 一期 30 人",
+      title: "考据数据自动校验脚本",
+      desc: "检查出处完整、置信度合法、坐标范围、年份顺序、比较关系约束。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P3-1",
+      phase: "P3 双站发布",
+      title: "DataV GeoJSON 本地打包与政区叠加",
+      desc: "现代边界作参照层，历史政区按年份快照叠加，不实时调用外部接口。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P3-2",
+      phase: "P3 双站发布",
+      title: "版权审查与数据来源页",
+      desc: "网站内容仅作线索；确认 CHGIS/Hartwell 授权；逐节点标注出处。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P3-3",
+      phase: "P3 双站发布",
+      title: "本地静态站验收",
+      desc: "40 人 / 142 节点本地静态站可运行；语法与数据引用校验零错误。",
+      status: "已完成",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P3-4",
+      phase: "P3 双站发布",
+      title: "公开在线站部署与多端测试",
+      desc: "自有腾讯 Key + Referer 白名单；占位符提交；桌面/移动测试。",
+      status: "待办",
+      owner: "待分配",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-6",
+      phase: "P2 扩至 40 人",
+      title: "人物扩充至 40 人",
+      desc: "新增 10 人（陈子昂、崔颢、张九龄、王之涣、刘长卿、姜夔、杨万里、范成大、张孝祥、文天祥），合计 40 人 / 142 节点 / 96 地点；引用校验 0 错误。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-7",
+      phase: "P2 扩至 40 人",
+      title: "制定每月更新计划",
+      desc: "docs/MONTHLY_PLAN.md：2026-12 至 2027-11 逐月主题、交付内容、验收门槛与固定操作清单。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P3-5",
+      phase: "P3 双站发布",
+      title: "GitHub Pages 发布准备",
+      desc: "README / LICENSE / CHANGELOG / 发布合规清单 / Pages workflow 已就绪，待 40 人数据冻结后上线。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-8",
+      phase: "P2 深度补齐",
+      title: "补齐唐前期 10 人至 10 节点",
+      desc: "2027-01 批次：王维、孟浩然、高适、岑参、陈子昂、张九龄、王之涣、崔颢、王昌龄、刘长卿各补 7 节点。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-9",
+      phase: "P2 深度补齐",
+      title: "补齐唐中晚与五代 11 人至 10 节点",
+      desc: "2027-02 批次：白居易、韩愈、柳宗元、刘禹锡、元稹、李商隐、杜牧、李贺、韦应物、温庭筠、李煜各补 7 节点。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-10",
+      phase: "P2 深度补齐",
+      title: "补齐宋代 14 人至 10 节点",
+      desc: "2027-03 批次：辛弃疾、李清照、柳永、欧阳修、王安石、黄庭坚、陆游、秦观、周邦彦、姜夔、杨万里、范成大、张孝祥、文天祥各补 7 节点。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P2-11",
+      phase: "P2 深度补齐",
+      title: "补齐近代 2 人并完成全量校验",
+      desc: "2027-04 批次：王国维、秋瑾各补 7 节点；全量 40 人 / 401 节点 / 136 地点 / 8 比较，引用错误 0，A/B 占 84%。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P3-6",
+      phase: "P3 双站发布",
+      title: "创建 GitHub 私有仓库并首次提交",
+      desc: "仓库名「史笔诗心 / Poets in the Annals」，标识 poets-in-the-annals；CLI 已安装，授权待用户在浏览器确认。确认后建私有仓库、推送并暂不开 Pages。",
+      status: "待办",
+      owner: "用户 + WorkBuddy",
+      updated: "2026-11-30"
+    }
+  ]
+};
