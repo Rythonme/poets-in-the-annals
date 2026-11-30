@@ -6,9 +6,18 @@
 <title>史笔诗心 · Poets in the Annals</title>
 <link rel="stylesheet" href="assets/style.css">
 <script type="text/javascript">
+  // 本地：WorkBuddy 预览会把 serviceHost 注入为同源代理；公开站（GitHub Pages）与
+  // file:// 打开时占位符保持原样，检测到后删除配置，直连腾讯官方 GL JS（体验版，无 Key）。
+  // 说明：源码中 __WB_* 字样仅为本地代理占位符与环境检测标记，不是任何地图 Key。
   window._TMapSecurityConfig = {
     serviceHost: 'http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__',
   };
+  (function () {
+    var host = window._TMapSecurityConfig && window._TMapSecurityConfig.serviceHost;
+    if (host && String(host).indexOf('__') >= 0) {
+      delete window._TMapSecurityConfig;
+    }
+  })();
 </script>
 <script src="https://map.qq.com/api/gljs?v=1.exp"></script>
 </head>

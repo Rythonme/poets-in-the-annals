@@ -12,7 +12,7 @@
 - [x] 第三方许可说明齐备：chinese-poetry（MIT）、CHGIS / Hartwell（学术非商用）、DataV GeoJSON（仅本地参照）
 - [x] README 与 LICENSE 已随仓库公开；许可证名称已统一为「史笔诗心 · Poets in the Annals」
 - [x] 未包含任何未经授权的整站复制内容
-- [ ] **上线阻塞项**：将 `index.html` 中 WorkBuddy 本地代理占位符替换为公开站服务端代理地址（见第三节）
+- [x] **代理阻塞项已解决**：公开站直连腾讯 GL JS 体验版（无 Key、无代理），运行时检测见 `index.html`（2026-11-30）
 - [ ] **上线阻塞项**：`gh auth refresh -s workflow` 后补入 Pages workflow，并复核 Key 不进入前端
 
 ## 二、仓库与 Pages 配置
@@ -29,15 +29,15 @@
 
 使用 GitHub 官方 Pages Actions：先 `upload-pages-artifact`，再 `deploy-pages`。无需 npm build。权限需开启 `pages: write` 与 `id-token: write`。
 
-## 三、地图 Key 与代理
+## 三、地图 Key 与代理（2026-11-30 已定案：GitHub 环境方案）
 
 **硬规则：前端永不出现地图 Key。**
 
-- 本地：沿用 WorkBuddy 代理模式（`_TMapSecurityConfig` 指向本地服务）。
-- **上线阻塞项**：当前 `index.html` 中的 `serviceHost` 是 WorkBuddy 沙箱代理占位符（`http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__`）。公开站发布前必须改为同源相对路径 `/_TMapService/`，由服务端代理注入 Key。该占位地址与 `__WB_TMAP_SECRET__` 字样不得随公开站发布。
-- 公开站：改由自建代理转发腾讯地图服务，域名白名单限定为 Pages 域名与自定义域名。
-- 代理层负责注入 Key、校验 Referer、限制 QPS；前端脚本只请求同源 `/_TMapService/` 路径。
-- 上线前用无痕窗口检查 Network 面板，确认请求中不含明文 Key。
+- **公开站方案（已落地）**：站点托管在 GitHub Pages（纯静态）。当前站点只用腾讯 GL JS 渲染底图、标记与轨迹，**未调用任何需要 Key 的 WebService API**，因此公开站直接加载 `https://map.qq.com/api/gljs?v=1.exp`（官方体验版，无 Key、无代理服务器），不部署额外代理服务。
+- `index.html` 中的运行时检测：本地 WorkBuddy 预览会把 `serviceHost` 占位符替换为同源代理（走代理）；GitHub Pages / file:// 环境占位符保持原样，脚本检测到后删除配置并直连腾讯官方服务。一份文件两端通用。
+- 源码中 `__WB_*` 字样仅为本地代理占位符与检测标记，不是地图 Key。
+- **未来若引入需要 Key 的服务**（地点搜索、逆地理编码等）：届时再部署服务端代理（云函数 / Workers / 自有服务器），代理层注入 Key、校验 Referer、限制 QPS；前端只请求同源 `/_TMapService/` 路径。
+- 上线后用无痕窗口检查 Network 面板，确认请求中不含明文 Key。
 
 ## 四、版权与署名
 

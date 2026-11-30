@@ -64,9 +64,9 @@
 
 ## 三、上线阻塞项（转公开前必须完成）
 
-1. **替换地图代理占位符**：`index.html` 当前 `serviceHost` 为 WorkBuddy 沙箱占位地址 `http://127.0.0.1:__WB_HTTP_PORT__/_TMapService/_wbt/__WB_TMAP_SECRET__`，公开站须改为同源相对路径 `/_TMapService/`，由服务端代理注入 Key 并做 Referer 白名单与 QPS 限制。占位字样不得随公开站发布。
-2. **补入 Pages workflow**：当前 OAuth token 缺 `workflow` scope。执行 `gh auth refresh -s workflow` → `git add -f .github/workflows/pages.yml` → 提交 → 转公开 → 开 Pages → 无痕窗口复验 Network 无明文 Key。
+1. **地图代理 ✅ 已解决（2026-11-30）**：用户定案 GitHub 环境方案。公开站托管在 GitHub Pages，当前站点仅用腾讯 GL JS 渲染底图（未调用需 Key 的 WebService API），直连官方体验版即可，无 Key、无代理服务器。`index.html` 加运行时检测：占位符未被 WorkBuddy 注入时删除 `_TMapSecurityConfig` 直连官方；源码中 `__WB_*` 字样仅为占位符与检测标记，不是 Key。
+2. **补入 Pages workflow（进行中）**：当前 OAuth token 缺 `workflow` scope。执行 `gh auth refresh -s workflow` → 用户浏览器授权 → `git add -f .github/workflows/pages.yml` → 提交 → 转公开 → 开 Pages → 无痕窗口复验 Network 无明文 Key。
 
 ## 四、复核结论
 
-本地静态站在地图服务商、坐标系、考据分级、第三方许可、版权声明、隐私与仓库状态方面均通过复核，可供本地与私有仓库阶段使用。公开站发布须先完成第三节两项阻塞项并复验，之后按 `docs/GITHUB_PAGES.md` 清单转公开并启用 Pages。
+本地静态站在地图服务商、坐标系、考据分级、第三方许可、版权声明、隐私与仓库状态方面均通过复核，可供本地与私有仓库阶段使用。公开站发布须先完成第三节剩余阻塞项（Pages workflow 权限）并复验，之后按 `docs/GITHUB_PAGES.md` 清单转公开并启用 Pages。
