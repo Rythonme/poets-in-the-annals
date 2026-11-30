@@ -2,11 +2,11 @@
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
   project: "Poets in the Annals · 史笔诗心",
-  updated: "2026-11-30 17:55",
+  updated: "2026-11-30 18:05",
   summary: {
-    total: 34,
-    done: 27,
-    doing: 0,
+    total: 36,
+    done: 28,
+    doing: 1,
     todo: 7,
     blocked: 0
   },
@@ -315,6 +315,24 @@ window.KANBAN_DATA = {
       desc: "地图直连方案落地（无Key无代理）→ workflow 授权（设备码）→ workflow 补入推送 → 转公开 → 开 Pages → 部署成功。在线地址 https://rythonme.github.io/poets-in-the-annals/ ，复验通过。",
       status: "已完成",
       owner: "用户 + WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P5-4",
+      phase: "P5 合规与发布",
+      title: "界面四项修复（时间轴/鉴权/全文链接/右栏）",
+      desc: "时间轴改网格铺满占比增大；地图动态加载 GL JS 并留 mapKey 配置槽（待用户申请腾讯 Key 填入）；作品卡加古诗文网全文外链；右栏新增诗人档案块。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-11-30"
+    },
+    {
+      id: "P5-5",
+      phase: "P5 合规与发布",
+      title: "后 60 人节点补齐（分月批次）",
+      desc: "第一批 2027-07 已完成：初唐—盛唐 10 人补齐（张若虚 7、张旭 8 为史传所限，余 8 人补至 10）；剩余 52 人按 2027-08 至 2027-12 月度批次推进。",
+      status: "进行中",
+      owner: "WorkBuddy",
       updated: "2026-11-30"
     }
   ]

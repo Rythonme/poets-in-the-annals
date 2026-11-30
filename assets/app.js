@@ -130,6 +130,22 @@
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
+  // 动态加载腾讯 GL JS：配置了 Key 则带 key 加载（需在腾讯位置服务控制台绑定域名白名单）；
+  // 未配置时依赖本地代理（WorkBuddy 注入）或体验版直连。
+  function loadMapSdk(done) {
+    if (typeof TMap !== "undefined") { done(); return; }
+    const s = document.createElement("script");
+    let url = "https://map.qq.com/api/gljs?v=1.exp";
+    if (CFG.mapKey) url += "&key=" + encodeURIComponent(CFG.mapKey);
+    s.src = url;
+    s.onload = done;
+    s.onerror = function () {
+      document.getElementById("map").innerHTML =
+        '<div style="padding:40px;color:#8c8679">地图组件加载失败，文字与考据内容仍可正常使用。</div>';
+    };
+    document.head.appendChild(s);
+  }
+
   function initMap() {
     if (typeof TMap === "undefined") {
       document.getElementById("map").innerHTML =
@@ -253,6 +269,13 @@
     return e.work ? (e.work.title || e.work.t || "") : "";
   }
 
+  // 作品全文外链：古诗文网搜索页（公版诗词，合规外链）
+  function fullTextUrl(e) {
+    const t = workTitle(e);
+    if (!t) return "";
+    return "https://so.gushiwen.cn/search.aspx?value=" + encodeURIComponent(t.split(/[·:：]/)[0]);
+  }
+
   function personMatches(p, q) {
     if (!q) return true;
     const hay = [p.name, p.courtesy || "", p.birthplace || "", p.intro || "", p.dynasty || ""]
@@ -289,6 +312,10 @@
       }
       if (ev.work.background) {
         workHtml += '<div class="work-bg">创作背景：' + esc(ev.work.background) + "</div>";
+      }
+      const ftUrl = fullTextUrl(ev);
+      if (ftUrl) {
+        workHtml += '<a class="full-text-link" target="_blank" rel="noopener" href="' + esc(ftUrl) + '">在古诗文网查看全文 ↗</a>';
       }
     } else {
       workHtml += '<div class="hint">此节点暂无系年作品，可点选下方其它站点查看代表作。</div>';
@@ -457,10 +484,19 @@
     el.leftContent.innerHTML = renderPersonList() + introCard();
     renderTimeline();
     bindLeftCommon();
-    el.rightContent.innerHTML = eventCard(ev, p, state.eventIndex);
+    el.rightContent.innerHTML = eventCard(ev, p, state.eventIndex) + profileCard(p);
     el.rightContent.querySelectorAll("[data-work-i]").forEach(function (b) {
       b.addEventListener("click", function () {
         state.eventIndex = parseInt(b.getAttribute("data-work-i"), 10);
+        render();
+      });
+    });
+    el.rightContent.querySelectorAll("[data-person]").forEach(function (n) {
+      n.addEventListener("click", function (e) {
+        e.preventDefault();
+        state.personId = n.getAttribute("data-person");
+        state.eventIndex = 0;
+        if (state.playing) stopPlay();
         render();
       });
     });
@@ -760,8 +796,41 @@
     return '<div class="card-block" style="margin-top:12px"><div class="label">生平</div><div class="hint">' + esc(p.intro) + "</div></div>";
   }
 
+  // 诗人档案：轨迹统计 + 母题 + 同代诗人 + 前后人物导航（丰富右栏下方）
+  function profileCard(p) {
+    const years = p.events.map(function (e) { return e.year; });
+    const span = Math.max.apply(null, years) - Math.min.apply(null, years);
+    const works = p.events.filter(function (e) { return e.work; }).length;
+    const placeSet = {};
+    p.events.forEach(function (e) { placeSet[e.place] = 1; });
+    const placeCount = Object.keys(placeSet).length;
+    const motifCount = {};
+    p.events.forEach(function (e) {
+      (e.motifs || []).forEach(function (m) { motifCount[m] = (motifCount[m] || 0) + 1; });
+    });
+    const motifs = Object.keys(motifCount).sort(function (a, b) { return motifCount[b] - motifCount[a]; })
+      .map(function (k) { return CFG.motifs[k] ? CFG.motifs[k].label : k; });
+    const peers = PERSONS.filter(function (x) { return x.id !== p.id && Math.abs(x.birth - p.birth) <= 40; }).slice(0, 8);
+    const idx = PERSONS.indexOf(p);
+    const prev = PERSONS[idx - 1], next = PERSONS[idx + 1];
+    let h = '<div class="card-block profile-block"><div class="label">诗人档案</div>';
+    h += '<div class="profile-stats">' +
+      '<span><b>' + p.events.length + "</b>节点</span>" +
+      '<span><b>' + span + "</b>年跨度</span>" +
+      '<span><b>' + placeCount + "</b>处地点</span>" +
+      '<span><b>' + works + "</b>首系年作品</span></div>";
+    if (motifs.length) h += '<div class="profile-row"><span class="k">常见母题</span><span class="v">' + motifs.map(esc).join("、") + "</span></div>";
+    if (peers.length) h += '<div class="profile-row"><span class="k">生年相近</span><span class="v">' +
+      peers.map(function (x) { return '<a href="#" data-person="' + esc(x.id) + '">' + esc(x.name) + "</a>"; }).join(" · ") + "</span></div>";
+    h += '<div class="profile-nav">';
+    if (prev) h += '<button type="button" data-person="' + esc(prev.id) + '">← ' + esc(prev.name) + "</button>";
+    if (next) h += '<button type="button" data-person="' + esc(next.id) + '">' + esc(next.name) + " →</button>";
+    h += "</div></div>";
+    return h;
+  }
+
   readUrl();
-  initMap();
   bind();
   render();
+  loadMapSdk(function () { initMap(); render(); });
 })();

@@ -1,5 +1,8 @@
 // 全局配置：母题、情绪、四象限、置信度
 window.APP_CONFIG = {
+  // 腾讯位置服务 Key（WebGL JavaScript API）。公开站鉴权失败时填入：
+  // lbs.qq.com 控制台 -> 应用管理 -> 创建应用 -> 添加 Key -> 勾选 WebGL JS -> 域名白名单填 rythonme.github.io
+  mapKey: "",
   motifs: {
     zhuangyou: { label: "壮游", desc: "出蜀、漫游、登临" },
     bianzhe: { label: "贬谪", desc: "贬官、流放、外任" },
