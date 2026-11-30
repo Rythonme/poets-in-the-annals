@@ -15,8 +15,9 @@
 
 ## 二、仓库与 Pages 配置
 
-1. 新建私有仓库：中文名「史笔诗心」，英文名 **Poets in the Annals**，仓库标识 `poets-in-the-annals`。深度补齐完成并通过校验后再转公开、开 Pages。
+1. 私有仓库已建：https://github.com/Rythonme/poets-in-the-annals （中文名「史笔诗心」，英文名 **Poets in the Annals**，`main` 分支已完成首次提交）。**当前为 PRIVATE，未开 Pages**；深度补齐与合规复核通过后再转公开、开 Pages。
 2. 将工作区文件提交到默认分支（`main`）。站点为纯静态，无需构建。
+   - 注意：`.github/workflows/pages.yml` 目前仅在本地保留、已被 `.gitignore` 忽略。原因是首次推送时 OAuth 令牌缺 `workflow` scope，GitHub 拒绝上传 workflow 文件。上线时先执行 `gh auth refresh -s workflow` 补齐权限，再 `git add -f .github/workflows/pages.yml` 提交。
 3. 仓库 Settings → Pages → Build and deployment：
    - Source：`GitHub Actions`（推荐，见下方 workflow）或 `Deploy from a branch` → `main / root`。
 4. 如使用自定义域名，在 Pages 设置中绑定，并在域名商配置 CNAME；同时提交仓库根目录 `CNAME` 文件。

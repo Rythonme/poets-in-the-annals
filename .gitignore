@@ -1,5 +1,7 @@
 .tools/
 .workbuddy/
+# Pages 工作流仅在公开上线阶段启用；OAuth token 缺 workflow scope 时先忽略，上线时 git add -f 补入
+.github/workflows/pages.yml
 *.zip
 .DS_Store
 node_modules/
