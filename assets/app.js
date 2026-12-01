@@ -130,13 +130,15 @@
     return "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
-  // 动态加载腾讯 GL JS：配置了 Key 则带 key 加载（需在腾讯位置服务控制台绑定域名白名单）；
-  // 未配置时依赖本地代理（WorkBuddy 注入）或体验版直连。
+  // 动态加载腾讯 GL JS：直连模式（公开站/file://）且配置了 Key 时带 key 加载
+  // （Key 须在腾讯位置服务控制台绑定域名白名单）；本地代理模式（_TMapSecurityConfig
+  // 存在）由代理负责鉴权，不拼 Key，避免 Referer 校验冲突。
   function loadMapSdk(done) {
     if (typeof TMap !== "undefined") { done(); return; }
+    const proxied = typeof window._TMapSecurityConfig === "object" && window._TMapSecurityConfig;
     const s = document.createElement("script");
     let url = "https://map.qq.com/api/gljs?v=1.exp";
-    if (CFG.mapKey) url += "&key=" + encodeURIComponent(CFG.mapKey);
+    if (CFG.mapKey && !proxied) url += "&key=" + encodeURIComponent(CFG.mapKey);
     s.src = url;
     s.onload = done;
     s.onerror = function () {
