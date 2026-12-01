@@ -330,10 +330,37 @@ window.KANBAN_DATA = {
       id: "P5-5",
       phase: "P5 合规与发布",
       title: "后 60 人节点补齐（分月批次）",
-      desc: "第一批 2027-07 已完成：初唐—盛唐 10 人补齐（张若虚 7、张旭 8 为史传所限，余 8 人补至 10）；剩余 52 人按 2027-08 至 2027-12 月度批次推进。",
-      status: "进行中",
+      desc: "2027-07 至 2027-12 六个批次全部完成：50 人各补 7 节点至 10 节点（张若虚 7、张旭 8 为史传所限如实定档）；全库 100 人 / 996 节点 / 217 地点 / 8 比较，校验 0 错误，A+B 占 79.4%。",
+      status: "已完成",
       owner: "WorkBuddy",
-      updated: "2026-11-30"
+      updated: "2026-12-01"
+    },
+    {
+      id: "P5-6",
+      phase: "P5 合规与发布",
+      title: "地图 Key 配置与公开站鉴权修复",
+      desc: "用户申请腾讯 WebGL JS Key 并绑定域名白名单 rythonme.github.io，填入 config.js；app.js 区分代理模式（不拼 Key）与直连模式（拼 Key）；线上部署复验通过。",
+      status: "已完成",
+      owner: "用户 + WorkBuddy",
+      updated: "2026-12-01"
+    },
+    {
+      id: "P5-7",
+      phase: "P5 合规与发布",
+      title: "数据卫生加固：事件 id 全局唯一",
+      desc: "发现并修复存量数据 4 组跨人物事件 id 撞车（李煜/柳永/陆游三方共用 ly 前缀、林逋 lb 撞李白、吴文英/吴伟业共用 wwy），精准改名并落库正式校验脚本 tools/validate.js。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-12-01"
+    },
+    {
+      id: "P5-8",
+      phase: "P5 合规与发布",
+      title: "释义层补全至全覆盖",
+      desc: "data-gloss.js 从 218 条增至 279 条，263 个作品标题全部有白话释义覆盖（含精确主名/子名匹配），glossOf 五级匹配全通过。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-12-01"
     }
   ]
 };

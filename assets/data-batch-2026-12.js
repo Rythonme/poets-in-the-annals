@@ -166,9 +166,9 @@ window.DATA_BATCHES.push({
       {id:"lqz03",year:1155,era:"绍兴二十五年",place:"linan",title:"卒于临安",hist:"清照晚寓临安，卒年七十余。",src:"《李清照年谱》",work:null,motifs:[],moods:[],conf:"C",refs:["《李清照年谱》"],note:"卒年诸说不一，待考。"}
     ]},
     {id:"liu_yong",name:"柳永",courtesy:"耆卿",dynasty:"宋",birth:984,death:1053,birthplace:"建州崇安",intro:"北宋词人，慢词大家，长期流连坊曲，科举屡挫，后中进士，卒于南方任上。",events:[
-      {id:"ly01",year:984,era:"雍熙元年",place:"chongan",title:"生于崇安",hist:"柳永字耆卿，建州崇安人。",src:"《宋史·艺文志》及方志",work:null,motifs:[],moods:[],conf:"B",refs:["《福建通志》"],note:"生年据年谱推定。"},
-      {id:"ly02",year:1034,era:"景祐元年",place:"bianjing",title:"登进士第",hist:"永字耆卿，初名三变，景祐元年登进士第。",src:"《宋史·艺文志》及笔记",work:{t:"雨霖铃·寒蝉凄切",y:1033,text:"多情自古伤离别，更那堪冷落清秋节。",bg:"汴京离别之作，慢词代表作。"},motifs:["送别"],moods:["怅惘"],conf:"B",refs:["《乐章集》"],note:"进士年份与词作年份据年谱。"},
-      {id:"ly03",year:1053,era:"皇祐五年",place:"runzhou",title:"卒于润州（诸说并存）",hist:"永卒于官，相传在润州。",src:"《宋人轶事汇编》",work:null,motifs:[],moods:[],conf:"C",refs:["《宋人轶事汇编》"],note:"卒地有润州、泰州等说，待考。"}
+      {id:"lyong01",year:984,era:"雍熙元年",place:"chongan",title:"生于崇安",hist:"柳永字耆卿，建州崇安人。",src:"《宋史·艺文志》及方志",work:null,motifs:[],moods:[],conf:"B",refs:["《福建通志》"],note:"生年据年谱推定。"},
+      {id:"lyong02",year:1034,era:"景祐元年",place:"bianjing",title:"登进士第",hist:"永字耆卿，初名三变，景祐元年登进士第。",src:"《宋史·艺文志》及笔记",work:{t:"雨霖铃·寒蝉凄切",y:1033,text:"多情自古伤离别，更那堪冷落清秋节。",bg:"汴京离别之作，慢词代表作。"},motifs:["送别"],moods:["怅惘"],conf:"B",refs:["《乐章集》"],note:"进士年份与词作年份据年谱。"},
+      {id:"lyong03",year:1053,era:"皇祐五年",place:"runzhou",title:"卒于润州（诸说并存）",hist:"永卒于官，相传在润州。",src:"《宋人轶事汇编》",work:null,motifs:[],moods:[],conf:"C",refs:["《宋人轶事汇编》"],note:"卒地有润州、泰州等说，待考。"}
     ]},
     {id:"ouyang_xiu",name:"欧阳修",courtesy:"永叔",dynasty:"宋",birth:1007,death:1072,birthplace:"绵州",intro:"北宋文坛领袖，因支持范仲淹新政贬滁州，以《醉翁亭记》写贬所从容。",events:[
       {id:"oyx01",year:1007,era:"景德四年",place:"mianzhou",title:"生于绵州",hist:"欧阳修字永叔，庐陵人。父观，为绵州军事推官。",src:"《宋史·欧阳修传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·欧阳修传》"],note:"籍贯庐陵，生于绵州官舍。"},
@@ -186,9 +186,9 @@ window.DATA_BATCHES.push({
       {id:"htj03",year:1105,era:"崇宁四年",place:"yizhou",title:"卒于宜州贬所",hist:"庭坚卒于宜州，年六十一。",src:"《宋史·黄庭坚传》",work:{t:"雨中登岳阳楼望君山",y:1102,text:"投荒万死鬓毛斑，生出瞿塘滟滪关。",bg:"贬所量移途中过岳阳所作，非宜州。"},motifs:["贬谪"],moods:["旷达"],conf:"B",refs:["《宋史·黄庭坚传》","《山谷集》"],note:"作品地与卒地分离，节点落宜州。"}
     ]},
     {id:"lu_you",name:"陆游",courtesy:"务观",dynasty:"宋",birth:1125,death:1210,birthplace:"越州山阴",intro:"南宋爱国诗人，一生以恢复中原为念，晚年退居山阴，仍作《示儿》明志。",events:[
-      {id:"ly01",year:1125,era:"宣和七年",place:"shanyin",title:"生于山阴",hist:"陆游字务观，越州山阴人。年十二，能属文。",src:"《宋史·陆游传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·陆游传》"],note:"山阴今浙江绍兴。"},
-      {id:"ly02",year:1172,era:"乾道八年",place:"hanzhong",title:"入汉中王炎幕府",hist:"炎辟为幕僚，尽力中原，游亦以恢复自许。",src:"《宋史·陆游传》",work:{t:"书愤",y:1186,text:"楼船夜雪瓜洲渡，铁马秋风大散关。",bg:"追忆汉中前线经历，作于山阴闲居时。"},motifs:["边塞"],moods:["愤懑"],conf:"B",refs:["《宋史·陆游传》","《剑南诗稿》"],note:"作品年份晚于节点，展示记忆性写法。"},
-      {id:"ly03",year:1210,era:"嘉定二年",place:"shanyin",title:"卒于山阴，留《示儿》",hist:"嘉定二年，卒，年八十五。",src:"《宋史·陆游传》",work:{t:"示儿",y:1210,text:"王师北定中原日，家祭无忘告乃翁。",bg:"临终绝笔，遗嘱式诗篇。"},motifs:["离乱"],moods:["悲怆"],conf:"A",refs:["《宋史·陆游传》","《剑南诗稿》"],note:"史传与文集互证。"}
+      {id:"lyou01",year:1125,era:"宣和七年",place:"shanyin",title:"生于山阴",hist:"陆游字务观，越州山阴人。年十二，能属文。",src:"《宋史·陆游传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·陆游传》"],note:"山阴今浙江绍兴。"},
+      {id:"lyou02",year:1172,era:"乾道八年",place:"hanzhong",title:"入汉中王炎幕府",hist:"炎辟为幕僚，尽力中原，游亦以恢复自许。",src:"《宋史·陆游传》",work:{t:"书愤",y:1186,text:"楼船夜雪瓜洲渡，铁马秋风大散关。",bg:"追忆汉中前线经历，作于山阴闲居时。"},motifs:["边塞"],moods:["愤懑"],conf:"B",refs:["《宋史·陆游传》","《剑南诗稿》"],note:"作品年份晚于节点，展示记忆性写法。"},
+      {id:"lyou03",year:1210,era:"嘉定二年",place:"shanyin",title:"卒于山阴，留《示儿》",hist:"嘉定二年，卒，年八十五。",src:"《宋史·陆游传》",work:{t:"示儿",y:1210,text:"王师北定中原日，家祭无忘告乃翁。",bg:"临终绝笔，遗嘱式诗篇。"},motifs:["离乱"],moods:["悲怆"],conf:"A",refs:["《宋史·陆游传》","《剑南诗稿》"],note:"史传与文集互证。"}
     ]},
     {id:"qin_guan",name:"秦观",courtesy:"少游",dynasty:"宋",birth:1049,death:1100,birthplace:"扬州高邮",intro:"北宋婉约词人，苏门四学士之一，屡遭贬谪，卒于藤州。",events:[
       {id:"qg01",year:1049,era:"皇祐元年",place:"gaoyou",title:"生于高邮",hist:"秦观字少游，扬州高邮人。少豪隽，慷慨溢于文词。",src:"《宋史·秦观传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·秦观传》"],note:"高邮今属江苏扬州。"},

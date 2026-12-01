@@ -15,9 +15,9 @@ window.DATA_BATCHES.push({
   },
   persons: [
     {id:"linbu",name:"林逋",courtesy:"君复",birth:967,death:1028,dynasty:"宋",birthplace:"杭州钱塘",intro:"钱塘人，北宋隐逸诗人，隐居杭州孤山，梅妻鹤子，终身不仕不娶，《山园小梅》疏影横斜两句千古传诵。",events:[
-      {id:"lb01",year:967,era:"乾德五年",place:"hangzhou",title:"生于钱塘",hist:"林逋字君复，杭州钱塘人。",src:"《宋史·林逋传》",work:null,motifs:[],moods:[],conf:"B",refs:["《宋史·林逋传》"],note:"史传明文。"},
-      {id:"lb02",year:1000,era:"咸平三年",place:"hangzhou",title:"隐居孤山，梅妻鹤子",hist:"逋隐居杭州孤山，畜两鹤，纵之飞入云霄，复归笼中。",src:"《宋史·林逋传》",work:{t:"山园小梅",y:1000,text:"疏影横斜水清浅，暗香浮动月黄昏。霜禽欲下先偷眼，粉蝶如知合断魂。",bg:"孤山种梅养鹤，此联写梅之神韵，为咏梅绝唱。"},motifs:["归隐"],moods:["超脱"],conf:"A",refs:["《宋史·林逋传》","《林和靖诗集》"],note:"隐居孤山史传明文，作年为约数。"},
-      {id:"lb03",year:1028,era:"天圣六年",place:"hangzhou",title:"卒于孤山",hist:"逋卒，年六十一，仁宗赐谥和靖先生。",src:"《宋史·林逋传》",work:null,motifs:["归隐"],moods:[],conf:"A",refs:["《宋史·林逋传》"],note:"史传明文。"}
+      {id:"lbu01",year:967,era:"乾德五年",place:"hangzhou",title:"生于钱塘",hist:"林逋字君复，杭州钱塘人。",src:"《宋史·林逋传》",work:null,motifs:[],moods:[],conf:"B",refs:["《宋史·林逋传》"],note:"史传明文。"},
+      {id:"lbu02",year:1000,era:"咸平三年",place:"hangzhou",title:"隐居孤山，梅妻鹤子",hist:"逋隐居杭州孤山，畜两鹤，纵之飞入云霄，复归笼中。",src:"《宋史·林逋传》",work:{t:"山园小梅",y:1000,text:"疏影横斜水清浅，暗香浮动月黄昏。霜禽欲下先偷眼，粉蝶如知合断魂。",bg:"孤山种梅养鹤，此联写梅之神韵，为咏梅绝唱。"},motifs:["归隐"],moods:["超脱"],conf:"A",refs:["《宋史·林逋传》","《林和靖诗集》"],note:"隐居孤山史传明文，作年为约数。"},
+      {id:"lbu03",year:1028,era:"天圣六年",place:"hangzhou",title:"卒于孤山",hist:"逋卒，年六十一，仁宗赐谥和靖先生。",src:"《宋史·林逋传》",work:null,motifs:["归隐"],moods:[],conf:"A",refs:["《宋史·林逋传》"],note:"史传明文。"}
     ]},
     {id:"yanshu",name:"晏殊",courtesy:"同叔",birth:991,death:1055,dynasty:"宋",birthplace:"抚州临川",intro:"临川人，北宋词人、宰相，神童出身，词风闲雅温润，《浣溪沙》无可奈何花落去两句名传千古。",events:[
       {id:"ys01",year:991,era:"淳化二年",place:"linchuan",title:"生于抚州临川",hist:"晏殊字同叔，抚州临川人。",src:"《宋史·晏殊传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·晏殊传》"],note:"史传明文。"},
@@ -165,9 +165,9 @@ window.DATA_BATCHES.push({
       {id:"qqy03",year:1664,era:"康熙三年",place:"changshu",title:"卒于常熟",hist:"谦益卒于家，年八十三。",src:"《清史稿·钱谦益传》",work:null,motifs:[],moods:[],conf:"B",refs:["《清史稿·钱谦益传》"],note:"史传明文。"}
     ]},
     {id:"wuweiye",name:"吴伟业",courtesy:"骏公",birth:1609,death:1672,dynasty:"清",birthplace:"太仓",intro:"太仓人，明末清初诗人，号梅村，诗风凄丽，长于叙事，圆圆曲为其名篇。",events:[
-      {id:"wwy01",year:1609,era:"万历三十七年",place:"taicang",title:"生于太仓",hist:"吴伟业字骏公，太仓人。",src:"《清史稿·吴伟业传》",work:null,motifs:[],moods:[],conf:"B",refs:["《清史稿·吴伟业传》"],note:"史传明文。"},
-      {id:"wwy02",year:1650,era:"顺治七年",place:"jiankang",title:"圆圆曲，感慨兴亡",hist:"伟业被迫仕清，作《圆圆曲》等，多感慨兴亡。",src:"《清史稿·吴伟业传》",work:{t:"圆圆曲",y:1650,text:"鼎湖当日弃人间，破敌收京下玉关。恸哭六军俱缟素，冲冠一怒为红颜。",bg:"以陈圆圆与吴三桂事写明清之际兴亡，讽喻深婉。"},motifs:["离乱"],moods:["悲怆"],conf:"B",refs:["《清史稿·吴伟业传》","《梅村家藏稿》"],note:"圆圆曲作年学界考证，约在顺治年间。"},
-      {id:"wwy03",year:1672,era:"康熙十一年",place:"taicang",title:"卒于太仓",hist:"伟业卒于家，年六十四。",src:"《清史稿·吴伟业传》",work:null,motifs:[],moods:[],conf:"B",refs:["《清史稿·吴伟业传》"],note:"史传明文。"}
+      {id:"wuy01",year:1609,era:"万历三十七年",place:"taicang",title:"生于太仓",hist:"吴伟业字骏公，太仓人。",src:"《清史稿·吴伟业传》",work:null,motifs:[],moods:[],conf:"B",refs:["《清史稿·吴伟业传》"],note:"史传明文。"},
+      {id:"wuy02",year:1650,era:"顺治七年",place:"jiankang",title:"圆圆曲，感慨兴亡",hist:"伟业被迫仕清，作《圆圆曲》等，多感慨兴亡。",src:"《清史稿·吴伟业传》",work:{t:"圆圆曲",y:1650,text:"鼎湖当日弃人间，破敌收京下玉关。恸哭六军俱缟素，冲冠一怒为红颜。",bg:"以陈圆圆与吴三桂事写明清之际兴亡，讽喻深婉。"},motifs:["离乱"],moods:["悲怆"],conf:"B",refs:["《清史稿·吴伟业传》","《梅村家藏稿》"],note:"圆圆曲作年学界考证，约在顺治年间。"},
+      {id:"wuy03",year:1672,era:"康熙十一年",place:"taicang",title:"卒于太仓",hist:"伟业卒于家，年六十四。",src:"《清史稿·吴伟业传》",work:null,motifs:[],moods:[],conf:"B",refs:["《清史稿·吴伟业传》"],note:"史传明文。"}
     ]},
     {id:"guyanwu",name:"顾炎武",courtesy:"宁人",birth:1613,death:1682,dynasty:"清",birthplace:"昆山",intro:"昆山人，明末清初思想家、学者，号亭林，主张经世致用，天下兴亡匹夫有责，诗多沉毅。",events:[
       {id:"gyw01",year:1613,era:"万历四十一年",place:"kunshan",title:"生于昆山",hist:"顾炎武字宁人，昆山人。",src:"《清史稿·顾炎武传》",work:null,motifs:[],moods:[],conf:"B",refs:["《清史稿·顾炎武传》"],note:"史传明文。"},

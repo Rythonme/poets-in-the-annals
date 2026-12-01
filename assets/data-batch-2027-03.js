@@ -40,13 +40,13 @@ window.DATA_BATCHES.push({
       {id:"lqz10",year:1145,era:"绍兴十五年",place:"linan",title:"金石录后序成",hist:"清照作金石录后序，追述与明诚搜集之乐与散佚之痛。",src:"《金石录后序》",work:null,motifs:["悼亡"],moods:["怅惘"],conf:"A",refs:["《金石录后序》"],note:"为其自传性散文名篇。"}
     ]},
     {personId:"liu_yong",events:[
-      {id:"ly04",year:1008,era:"大中祥符元年",place:"chongan",title:"少年读书，好为歌词",hist:"永少有才名，尤工歌词。",src:"《柳永年谱》",work:null,motifs:[],moods:[],conf:"C",refs:["《柳永年谱》"],note:"少年事据年谱。"},
-      {id:"ly05",year:1020,era:"天圣八年",place:"hangzhou",title:"游杭州，赋望海潮",hist:"永漫游江南，多赋都市繁华。",src:"《乐章集》",work:{t:"望海潮·东南形胜",y:1020,text:"三秋桂子，十里荷花。",bg:"杭州词名篇，写东南形胜。"},motifs:["壮游"],moods:["欣喜"],conf:"C",refs:["《乐章集》"],note:"作年有争议，取早年说。"},
-      {id:"ly06",year:1027,era:"天圣五年",place:"suzhou",title:"游苏州，流连坊曲",hist:"永不拘礼法，常出入歌楼酒肆。",src:"《宋人轶事汇编》",work:null,motifs:["壮游"],moods:[],conf:"C",refs:["《宋人轶事汇编》"],note:"行踪据笔记。"},
-      {id:"ly07",year:1030,era:"天圣八年",place:"bianjing",title:"应试落第，作鹤冲天",hist:"永工词，然应试屡挫。",src:"《宋人轶事汇编》",work:{t:"鹤冲天·黄金榜上",y:1030,text:"忍把浮名，换了浅斟低唱。",bg:"落第后自嘲之作，相传触怒仁宗。"},motifs:[],moods:["愤懑"],conf:"C",refs:["《乐章集》"],note:"故事见于宋人笔记，未必尽实。"},
-      {id:"ly08",year:1038,era:"宝元元年",place:"muzhou",title:"任睦州团练推官",hist:"永登第后为睦州团练推官。",src:"《柳永年谱》",work:null,motifs:[],moods:[],conf:"B",refs:["《柳永年谱》"],note:"睦州今浙江建德。"},
-      {id:"ly09",year:1043,era:"庆历三年",place:"bianjing",title:"任太常博士",hist:"永累迁太常博士。",src:"《柳永年谱》",work:null,motifs:[],moods:[],conf:"B",refs:["《柳永年谱》"],note:"仕途始终不显。"},
-      {id:"ly10",year:1050,era:"皇祐二年",place:"hangzhou",title:"任屯田员外郎，卒于南方",hist:"永官至屯田员外郎，世称柳屯田。",src:"《宋人轶事汇编》",work:null,motifs:[],moods:[],conf:"C",refs:["《宋人轶事汇编》"],note:"卒地诸说不一。"}
+      {id:"lyong04",year:1008,era:"大中祥符元年",place:"chongan",title:"少年读书，好为歌词",hist:"永少有才名，尤工歌词。",src:"《柳永年谱》",work:null,motifs:[],moods:[],conf:"C",refs:["《柳永年谱》"],note:"少年事据年谱。"},
+      {id:"lyong05",year:1020,era:"天圣八年",place:"hangzhou",title:"游杭州，赋望海潮",hist:"永漫游江南，多赋都市繁华。",src:"《乐章集》",work:{t:"望海潮·东南形胜",y:1020,text:"三秋桂子，十里荷花。",bg:"杭州词名篇，写东南形胜。"},motifs:["壮游"],moods:["欣喜"],conf:"C",refs:["《乐章集》"],note:"作年有争议，取早年说。"},
+      {id:"lyong06",year:1027,era:"天圣五年",place:"suzhou",title:"游苏州，流连坊曲",hist:"永不拘礼法，常出入歌楼酒肆。",src:"《宋人轶事汇编》",work:null,motifs:["壮游"],moods:[],conf:"C",refs:["《宋人轶事汇编》"],note:"行踪据笔记。"},
+      {id:"lyong07",year:1030,era:"天圣八年",place:"bianjing",title:"应试落第，作鹤冲天",hist:"永工词，然应试屡挫。",src:"《宋人轶事汇编》",work:{t:"鹤冲天·黄金榜上",y:1030,text:"忍把浮名，换了浅斟低唱。",bg:"落第后自嘲之作，相传触怒仁宗。"},motifs:[],moods:["愤懑"],conf:"C",refs:["《乐章集》"],note:"故事见于宋人笔记，未必尽实。"},
+      {id:"lyong08",year:1038,era:"宝元元年",place:"muzhou",title:"任睦州团练推官",hist:"永登第后为睦州团练推官。",src:"《柳永年谱》",work:null,motifs:[],moods:[],conf:"B",refs:["《柳永年谱》"],note:"睦州今浙江建德。"},
+      {id:"lyong09",year:1043,era:"庆历三年",place:"bianjing",title:"任太常博士",hist:"永累迁太常博士。",src:"《柳永年谱》",work:null,motifs:[],moods:[],conf:"B",refs:["《柳永年谱》"],note:"仕途始终不显。"},
+      {id:"lyong10",year:1050,era:"皇祐二年",place:"hangzhou",title:"任屯田员外郎，卒于南方",hist:"永官至屯田员外郎，世称柳屯田。",src:"《宋人轶事汇编》",work:null,motifs:[],moods:[],conf:"C",refs:["《宋人轶事汇编》"],note:"卒地诸说不一。"}
     ]},
     {personId:"ouyang_xiu",events:[
       {id:"oyx04",year:1023,era:"天圣元年",place:"bianjing",title:"入京应举",hist:"修幼孤，母郑氏教之，举进士。",src:"《宋史·欧阳修传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·欧阳修传》"],note:"史传明文。"},
@@ -76,13 +76,13 @@ window.DATA_BATCHES.push({
       {id:"htj10",year:1102,era:"崇宁元年",place:"yizhou",title:"再贬宜州，卒于贬所",hist:"庭坚以党籍再贬宜州，卒。",src:"《宋史·黄庭坚传》",work:null,motifs:["贬谪"],moods:["悲怆"],conf:"A",refs:["《宋史·黄庭坚传》"],note:"与 htj03 卒年节点互补。"}
     ]},
     {personId:"lu_you",events:[
-      {id:"ly04",year:1143,era:"绍兴十三年",place:"linan",title:"应举入仕",hist:"游以荫补登仕郎，后举进士。",src:"《宋史·陆游传》",work:null,motifs:[],moods:[],conf:"B",refs:["《宋史·陆游传》"],note:"登科年份据年谱。"},
-      {id:"ly05",year:1155,era:"绍兴二十五年",place:"shanyin",title:"初任绍兴府法曹",hist:"游为绍兴府法曹参军。",src:"《宋史·陆游传》",work:null,motifs:[],moods:[],conf:"B",refs:["《宋史·陆游传》"],note:"仕途起点在家乡。"},
-      {id:"ly06",year:1163,era:"隆兴元年",place:"longxing",title:"任隆兴府通判",hist:"游为隆兴府通判，以言事被免。",src:"《宋史·陆游传》",work:null,motifs:["贬谪"],moods:["愤懑"],conf:"B",refs:["《宋史·陆游传》"],note:"隆兴府今南昌。"},
-      {id:"ly07",year:1178,era:"淳熙五年",place:"chengdu",title:"入蜀，任成都府路参议官",hist:"游入蜀，历任成都府路安抚司参议官。",src:"《宋史·陆游传》",work:{t:"剑门道中遇微雨",y:1178,text:"此身合是诗人未？细雨骑驴入剑门。",bg:"入蜀途中所作，自问是否只能作诗人。"},motifs:["壮游"],moods:["怅惘"],conf:"B",refs:["《剑南诗稿》"],note:"年份据年谱。"},
-      {id:"ly08",year:1180,era:"淳熙七年",place:"chengdu",title:"与范成大唱和蜀中",hist:"游与范成大相知，诗酒唱和。",src:"《陆游年谱》",work:null,motifs:["交游"],moods:[],conf:"B",refs:["《陆游年谱》"],note:"范成大时任四川制置使。"},
-      {id:"ly09",year:1190,era:"绍熙元年",place:"shanyin",title:"罢官归山阴，闲居十年",hist:"游屡遭弹劾，退居山阴。",src:"《宋史·陆游传》",work:null,motifs:["归隐"],moods:["怅惘"],conf:"A",refs:["《宋史·陆游传》"],note:"闲居期间诗作极丰。"},
-      {id:"ly10",year:1202,era:"嘉泰二年",place:"shanyin",title:"赋十一月四日风雨大作",hist:"游虽退居，犹念恢复。",src:"《剑南诗稿》",work:{t:"十一月四日风雨大作",y:1192,text:"夜阑卧听风吹雨，铁马冰河入梦来。",bg:"山阴闲居时作，梦境仍在前线。"},motifs:["边塞"],moods:["悲怆"],conf:"B",refs:["《剑南诗稿》"],note:"作品年份早于节点。"}
+      {id:"lyou04",year:1143,era:"绍兴十三年",place:"linan",title:"应举入仕",hist:"游以荫补登仕郎，后举进士。",src:"《宋史·陆游传》",work:null,motifs:[],moods:[],conf:"B",refs:["《宋史·陆游传》"],note:"登科年份据年谱。"},
+      {id:"lyou05",year:1155,era:"绍兴二十五年",place:"shanyin",title:"初任绍兴府法曹",hist:"游为绍兴府法曹参军。",src:"《宋史·陆游传》",work:null,motifs:[],moods:[],conf:"B",refs:["《宋史·陆游传》"],note:"仕途起点在家乡。"},
+      {id:"lyou06",year:1163,era:"隆兴元年",place:"longxing",title:"任隆兴府通判",hist:"游为隆兴府通判，以言事被免。",src:"《宋史·陆游传》",work:null,motifs:["贬谪"],moods:["愤懑"],conf:"B",refs:["《宋史·陆游传》"],note:"隆兴府今南昌。"},
+      {id:"lyou07",year:1178,era:"淳熙五年",place:"chengdu",title:"入蜀，任成都府路参议官",hist:"游入蜀，历任成都府路安抚司参议官。",src:"《宋史·陆游传》",work:{t:"剑门道中遇微雨",y:1178,text:"此身合是诗人未？细雨骑驴入剑门。",bg:"入蜀途中所作，自问是否只能作诗人。"},motifs:["壮游"],moods:["怅惘"],conf:"B",refs:["《剑南诗稿》"],note:"年份据年谱。"},
+      {id:"lyou08",year:1180,era:"淳熙七年",place:"chengdu",title:"与范成大唱和蜀中",hist:"游与范成大相知，诗酒唱和。",src:"《陆游年谱》",work:null,motifs:["交游"],moods:[],conf:"B",refs:["《陆游年谱》"],note:"范成大时任四川制置使。"},
+      {id:"lyou09",year:1190,era:"绍熙元年",place:"shanyin",title:"罢官归山阴，闲居十年",hist:"游屡遭弹劾，退居山阴。",src:"《宋史·陆游传》",work:null,motifs:["归隐"],moods:["怅惘"],conf:"A",refs:["《宋史·陆游传》"],note:"闲居期间诗作极丰。"},
+      {id:"lyou10",year:1202,era:"嘉泰二年",place:"shanyin",title:"赋十一月四日风雨大作",hist:"游虽退居，犹念恢复。",src:"《剑南诗稿》",work:{t:"十一月四日风雨大作",y:1192,text:"夜阑卧听风吹雨，铁马冰河入梦来。",bg:"山阴闲居时作，梦境仍在前线。"},motifs:["边塞"],moods:["悲怆"],conf:"B",refs:["《剑南诗稿》"],note:"作品年份早于节点。"}
     ]},
     {personId:"qin_guan",events:[
       {id:"qg04",year:1085,era:"元丰八年",place:"bianjing",title:"进士及第",hist:"观登元丰八年进士。",src:"《宋史·秦观传》",work:null,motifs:[],moods:[],conf:"A",refs:["《宋史·秦观传》"],note:"史传明文。"},
