@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>史笔诗心 · Poets in the Annals</title>
+<meta name="description" content="以正史本传为锚，展开 100 位诗人波澜一生：生平关键时刻、代表作品与地图轨迹。史书寥寥几笔，诗人波澜一生。">
+<meta property="og:title" content="史笔诗心 · Poets in the Annals">
+<meta property="og:description" content="史书寥寥几笔，诗人波澜一生——100 位诗人的生平、作品与地图轨迹。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='%23a4352b'/%3E%3Ctext x='32' y='44' font-size='34' font-family='serif' fill='%23fffdf7' text-anchor='middle'%3E%E5%8F%B2%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 <script type="text/javascript">
   // 本地：WorkBuddy 预览会把 serviceHost 注入为同源代理；公开站（GitHub Pages）与
@@ -38,6 +43,7 @@
       <button class="view-btn" data-view="time">一时</button>
       <button class="view-btn" data-view="compare">对照</button>
     </nav>
+    <button id="shareBtn" class="view-btn share-btn" title="复制当前视图链接">分享</button>
   </div>
 </header>
 
@@ -66,7 +72,7 @@
   <section class="map-col">
     <div class="map-wrap">
       <div id="map"></div>
-      <div class="map-tag" id="mapTag">一生 · 李白</div>
+      <div class="map-tag" id="mapTag"><span id="mapTagText">一生 · 李白</span><button id="btnFit" class="tag-btn" title="查看全库地点分布">全图</button></div>
     </div>
     <div class="timeline-box" id="timelineBox">
       <div class="timeline-head">
@@ -81,7 +87,12 @@
       </div>
       <div class="event-list timeline-stops" id="eventList"></div>
     </div>
-    <div class="map-caption" id="mapCaption">历史政区与疆域为示意性复原，不替代严谨测绘成果。仅以文字考据标注当年归属，未绘制未经查证的历史边界。
+    <div class="map-caption" id="mapCaption">
+      <label class="regime-toggle" id="regimeToggleBox" style="display:none">
+        <input type="checkbox" id="regimeToggle">
+        <span id="regimeToggleLabel">清 1820 政区快照（示意）</span>
+      </label>
+      <span class="caption-text">历史政区与疆域为示意性复原，不替代严谨测绘成果。仅以文字考据标注当年归属，未绘制未经查证的历史边界。</span>
       <details class="license-note">
         <summary>数据来源与许可</summary>
         <div>诗词原文以公版古籍与 chinese-poetry（MIT）为底；古文岛、古诗词网仅作生平与创作背景线索，未整站复制。</div>
@@ -114,6 +125,7 @@
 <script src="assets/data-batch-2027-10.js"></script>
 <script src="assets/data-batch-2027-11.js"></script>
 <script src="assets/data-batch-2027-12.js"></script>
+<script src="assets/data-hist-snapshots.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

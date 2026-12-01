@@ -72,6 +72,9 @@
     leftContent: document.getElementById("leftContent"),
     rightContent: document.getElementById("rightContent"),
     mapTag: document.getElementById("mapTag"),
+    mapTagText: document.getElementById("mapTagText"),
+    btnFit: document.getElementById("btnFit"),
+    shareBtn: document.getElementById("shareBtn"),
     mapCaption: document.getElementById("mapCaption"),
     timelineBox: document.getElementById("timelineBox"),
     yearRange: document.getElementById("yearRange"),
@@ -82,6 +85,9 @@
     btnPlay: document.getElementById("btnPlay"),
     search: document.getElementById("globalSearch"),
     searchClear: document.getElementById("searchClear"),
+    regimeToggle: document.getElementById("regimeToggle"),
+    regimeToggleBox: document.getElementById("regimeToggleBox"),
+    regimeToggleLabel: document.getElementById("regimeToggleLabel"),
     dynastyFilters: document.getElementById("dynastyFilters"),
     sortSelect: document.getElementById("sortSelect"),
     cardModeBtn: document.getElementById("cardModeBtn"),
@@ -122,6 +128,7 @@
 
   // ---------- 地图 ----------
   let map = null, markerLayer = null, trailLayer = null, trail2Layer = null;
+  let regimeLayer = null, regimeLabelLayer = null;
 
   function svgDot(color, r) {
     const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26">' +
@@ -176,6 +183,34 @@
       },
       geometries: []
     });
+    // 历史政区快照图层（本地试点：CHGIS 派生数据缺失时静默降级）
+    regimeLayer = new TMap.MultiPolygon({
+      map: map,
+      styles: {
+        prov: new TMap.FillStyle({
+          color: "rgba(197,178,132,0.10)",
+          borderColor: "#8c7f5e",
+          borderWidth: 2
+        }),
+        pref: new TMap.FillStyle({
+          color: "rgba(0,0,0,0)",
+          borderColor: "#b7ab8d",
+          borderWidth: 1
+        })
+      },
+      geometries: []
+    });
+    regimeLabelLayer = new TMap.MultiLabel({
+      map: map,
+      styles: {
+        prov: new TMap.LabelStyle({
+          color: "#6b5f45",
+          size: 12,
+          enableCollision: true
+        })
+      },
+      geometries: []
+    });
     markerLayer.on("click", function (evt) {
       const id = evt.geometry && evt.geometry.id;
       if (!id) return;
@@ -188,6 +223,62 @@
         jumpToEvent(id.replace(/^[^:]+:/, ""));
       }
     });
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function toggleRegime() {
+    if (!regimeLayer || !regimeLabelLayer) return;
+    const snap = (window.HIST_SNAPSHOTS || {}).snapshots && window.HIST_SNAPSHOTS.snapshots[0];
+    if (!snap) return;
+    if (!el.regimeToggle.checked) {
+      regimeLayer.setGeometries([]);
+      regimeLabelLayer.setGeometries([]);
+      return;
+    }
+    let seq = 0;
+    const polys = [];
+    (snap.provinces || []).forEach(function (f) {
+      (f.rings || []).forEach(function (ring, ri) {
+        polys.push({
+          id: "regime:p" + (seq++),
+          styleId: "prov",
+          paths: ring.map(function (pt) { return new TMap.LatLng(pt[1], pt[0]); })
+        });
+      });
+    });
+    (snap.prefectures || []).forEach(function (f) {
+      (f.rings || []).forEach(function (ring) {
+        polys.push({
+          id: "regime:f" + (seq++),
+          styleId: "pref",
+          paths: ring.map(function (pt) { return new TMap.LatLng(pt[1], pt[0]); })
+        });
+      });
+    });
+    regimeLayer.setGeometries(polys);
+    regimeLabelLayer.setGeometries((snap.provinces || []).map(function (f, i) {
+      return {
+        id: "regime:l" + i,
+        styleId: "prov",
+        position: new TMap.LatLng(f.center[1], f.center[0]),
+        content: f.name
+      };
+    }));
   }
 
   function jumpToEvent(eventId) {
@@ -502,7 +593,7 @@
         render();
       });
     });
-    el.mapTag.textContent = "一生 · " + p.name;
+    el.mapTagText.textContent = "一生 · " + p.name;
     // 考据规范：置信度「存疑」的节点不落针、不连线
     const mappable = p.events.filter(function (e) { return (e.confidence || e.conf || "B") !== "存疑"; });
     drawMap(
@@ -553,7 +644,7 @@
         jumpToEvent(a.getAttribute("data-jump"));
       });
     });
-    el.mapTag.textContent = "一地 · " + pl.ancient;
+    el.mapTagText.textContent = "一地 · " + pl.ancient;
     drawMap([{ id: "place:" + state.placeId, place: state.placeId, style: "red" }], [], pl);
   }
 
@@ -590,7 +681,7 @@
         jumpToEvent(a.getAttribute("data-jump"));
       });
     });
-    el.mapTag.textContent = "一时 · " + state.year + " 年";
+    el.mapTagText.textContent = "一时 · " + state.year + " 年";
     drawMap(items.map(function (x) {
       return { id: "t:" + x.e.id, place: x.e.place, style: "red" };
     }), [], null);
@@ -605,7 +696,8 @@
     const shown = COMPARISONS.filter(function (c) { return c.quadrant === state.quadrant; });
     state.cmpIndex = Math.min(state.cmpIndex, Math.max(0, shown.length - 1));
     el.leftContent.innerHTML = '<div class="quad-select">' + quads.map(function (q) {
-      return '<button class="quad-btn' + (q === state.quadrant ? " active" : "") + '" data-quad="' + esc(q) + '">' + esc(q) + "</button>";
+      const n = COMPARISONS.filter(function (c) { return c.quadrant === q; }).length;
+      return '<button class="quad-btn' + (q === state.quadrant ? " active" : "") + '" data-quad="' + esc(q) + '">' + esc(q) + " " + n + "</button>";
     }).join("") + "</div>" +
       '<div class="hint" style="margin-bottom:10px">' + esc(CFG.quadrants[state.quadrant].desc) + "</div>" +
       '<div class="event-list">' + shown.map(function (c, i) {
@@ -628,8 +720,8 @@
     });
     const cmp = shown[state.cmpIndex] || shown[0];
     el.rightContent.innerHTML = cmp ? comparisonCard(cmp) : '<div class="card-block"><div class="hint">该象限暂无样板数据。</div></div>';
-    if (!cmp) { el.mapTag.textContent = "对照 · " + state.quadrant; return; }
-    el.mapTag.textContent = "对照 · " + cmp.quadrant;
+    if (!cmp) { el.mapTagText.textContent = "对照 · " + state.quadrant; return; }
+    el.mapTagText.textContent = "对照 · " + cmp.quadrant;
     const marks = [];
     const trails = [];
     [["p1", "red"], ["p2", "blue"]].forEach(function (pair) {
@@ -711,6 +803,13 @@
   }
 
   function bind() {
+    // 政区快照开关：仅本地试点数据存在时可用
+    if (el.regimeToggle && window.HIST_SNAPSHOTS && window.HIST_SNAPSHOTS.snapshots && window.HIST_SNAPSHOTS.snapshots.length) {
+      el.regimeToggleBox.style.display = "inline-flex";
+      const snap = window.HIST_SNAPSHOTS.snapshots[0];
+      el.regimeToggleLabel.textContent = snap.label + " 政区快照（示意）";
+      el.regimeToggle.addEventListener("change", toggleRegime);
+    }
     el.views.querySelectorAll("[data-view]").forEach(function (b) {
       b.addEventListener("click", function () {
         state.view = b.getAttribute("data-view");
@@ -727,6 +826,30 @@
       render();
     });
     el.btnPlay.addEventListener("click", togglePlay);
+    el.btnFit.addEventListener("click", function () {
+      const marks = Object.keys(PLACES).map(function (k) {
+        return { id: "all:" + k, place: k, style: "ink" };
+      });
+      drawMap(marks, [], null);
+    });
+    el.shareBtn.addEventListener("click", function () {
+      const url = location.href;
+      const done = function () {
+        el.shareBtn.textContent = "已复制";
+        setTimeout(function () { el.shareBtn.textContent = "分享"; }, 1600);
+      };
+      const fail = function () {
+        el.shareBtn.textContent = "请手动复制";
+        setTimeout(function () { el.shareBtn.textContent = "分享"; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url) ? done() : fail(); });
+      } else if (fallbackCopy(url)) {
+        done();
+      } else {
+        fail();
+      }
+    });
     el.yearRange.addEventListener("input", function () {
       state.eventIndex = parseInt(el.yearRange.value, 10);
       render();

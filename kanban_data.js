@@ -361,6 +361,33 @@ window.KANBAN_DATA = {
       status: "已完成",
       owner: "WorkBuddy",
       updated: "2026-12-01"
+    },
+    {
+      id: "P5-9",
+      phase: "P5 合规与发布",
+      title: "比较图谱扩充 8→23",
+      desc: "新增 cmp_09–cmp_23，四象限 6/6/6/5 均衡覆盖；全部 eventId/年份/地点经核验，控制变量与母题纽带纪律执行，出处 ≥2。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-12-01"
+    },
+    {
+      id: "P5-10",
+      phase: "P5 合规与发布",
+      title: "CHGIS 历史政区快照试点（本地）",
+      desc: "管线 tools/build_chgis_snapshot.py 落库；清 1820 快照（32 省/320 府，含南海诸岛）本地图层开关可用；因 CHGIS EULA 禁再分发，派生数据不进仓库（docs/CHGIS_SNAPSHOT.md）。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-12-01"
+    },
+    {
+      id: "P5-11",
+      phase: "P5 合规与发布",
+      title: "页面优化一批",
+      desc: "分享按钮（深链复制）、地图全图按钮、象限计数、移动端滚动约束、滚动条/微交互、favicon 与 OG 信息。",
+      status: "已完成",
+      owner: "WorkBuddy",
+      updated: "2026-12-01"
     }
   ]
 };

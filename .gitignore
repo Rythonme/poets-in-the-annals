@@ -5,3 +5,6 @@
 *.zip
 .DS_Store
 node_modules/
+# CHGIS 历史政区快照：EULA 禁止再分发，仅本地预览，不进仓库
+_data_chgis/
+assets/data-hist-snapshots.js

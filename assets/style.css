@@ -130,9 +130,12 @@ button { color: var(--ink); }
 .event-item {
   display: flex; gap: 8px; align-items: baseline;
   padding: 6px 8px; border-radius: 4px; cursor: pointer; font-size: 12px;
+  transition: background .12s ease;
 }
 .event-item:hover { background: var(--paper); }
 .event-item.active { background: var(--cinnabar-soft); color: var(--cinnabar); }
+.card-block { transition: box-shadow .15s ease; }
+.card-block:hover { box-shadow: 0 2px 8px rgba(60,58,53,.08); }
 .event-item .yr { color: var(--ink-3); min-width: 34px; }
 .event-item.conf-C::after { content: "待考"; font-size: 10px; color: var(--amber); }
 mark { background: #f5e08a; color: inherit; border-radius: 2px; }
@@ -172,7 +175,24 @@ input[type="range"] { flex: 1; accent-color: var(--cinnabar); min-width: 40px; }
   position: absolute; right: 12px; top: 12px; z-index: 10;
   background: rgba(255,253,247,.94); border: 1px solid var(--line);
   border-radius: 6px; padding: 6px 10px; font-size: 12px;
+  display: flex; align-items: center; gap: 8px;
 }
+.tag-btn {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-2);
+  border-radius: 4px; padding: 2px 8px; font-size: 11px; cursor: pointer;
+}
+.tag-btn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+.share-btn { flex: none; }
+
+/* ---------- 滚动条 ---------- */
+.event-list, .panel-left, .panel-right, .timeline-stops {
+  scrollbar-width: thin; scrollbar-color: #cfc7b4 transparent;
+}
+.event-list::-webkit-scrollbar, .panel-left::-webkit-scrollbar, .panel-right::-webkit-scrollbar { width: 6px; }
+.event-list::-webkit-scrollbar-thumb, .panel-left::-webkit-scrollbar-thumb, .panel-right::-webkit-scrollbar-thumb {
+  background: #cfc7b4; border-radius: 3px;
+}
+.event-list::-webkit-scrollbar-track, .panel-left::-webkit-scrollbar-track, .panel-right::-webkit-scrollbar-track { background: transparent; }
 .map-caption {
   border-top: 1px solid var(--line); background: var(--paper-2);
   padding: 8px 12px; font-size: 10.5px; color: var(--ink-3); line-height: 1.6;
@@ -181,6 +201,17 @@ input[type="range"] { flex: 1; accent-color: var(--cinnabar); min-width: 40px; }
 .license-note summary { cursor: pointer; color: var(--ink-2); font-size: 10.5px; }
 .license-note summary:hover { color: var(--cinnabar); }
 .license-note > div { margin-top: 3px; }
+
+/* ---------- 历史政区快照开关（本地试点） ---------- */
+.regime-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: #fff; padding: 3px 10px; margin-bottom: 6px;
+  font-size: 10.5px; color: var(--ink-2); cursor: pointer; user-select: none;
+}
+.regime-toggle:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+.regime-toggle input { accent-color: var(--cinnabar); margin: 0; }
+.caption-text { display: block; }
 
 /* ---------- 详情卡片 ---------- */
 .card-block { border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 14px; margin-bottom: 12px; }
@@ -277,5 +308,9 @@ input[type="range"] { flex: 1; accent-color: var(--cinnabar); min-width: 40px; }
 @media (max-width: 680px) {
   .layout { grid-template-columns: 1fr; }
   .panel-left { border-right: none; border-bottom: 1px solid var(--line); }
+  .panel-left .event-list { max-height: 44vh; overflow-y: auto; }
+  .panel-right { max-height: 60vh; overflow-y: auto; }
   .map-col { min-height: 360px; }
+  .views { flex-wrap: wrap; }
+  .share-btn { padding: 7px 10px; }
 }
