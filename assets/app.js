@@ -53,6 +53,7 @@
     view: "life",
     personId: "li_bai",
     eventIndex: 0,
+    routeView: false,
     placeId: "huangzhou",
     year: 1082,
     quadrant: "同途同世",
@@ -83,6 +84,7 @@
     btnPrev: document.getElementById("btnPrev"),
     btnNext: document.getElementById("btnNext"),
     btnPlay: document.getElementById("btnPlay"),
+    btnRoute: document.getElementById("btnRoute"),
     search: document.getElementById("globalSearch"),
     searchClear: document.getElementById("searchClear"),
     regimeToggle: document.getElementById("regimeToggle"),
@@ -287,8 +289,33 @@
     state.personId = found.p.id;
     state.eventIndex = found.p.events.indexOf(found.e);
     state.view = "life";
+    state.routeView = false;
     syncViewButtons();
     render();
+  }
+
+  // 「亦见」式互指：比较条目 ↔ 人物节点 双向跳转
+  function jumpToComparison(cmpId) {
+    const idx = COMPARISONS.findIndex(function (c) { return c.id === cmpId; });
+    if (idx < 0) return;
+    const c = COMPARISONS[idx];
+    state.view = "compare";
+    state.quadrant = c.quadrant;
+    const sameQuad = COMPARISONS.filter(function (x) { return x.quadrant === c.quadrant; });
+    const i = sameQuad.findIndex(function (x) { return x.id === cmpId; });
+    state.cmpIndex = i >= 0 ? i : 0;
+    if (state.playing) stopPlay();
+    syncViewButtons();
+    render();
+  }
+
+  // 涉及某节点（人物 + 事件 id）的比较条目
+  function comparisonsOfEvent(personId, eventId) {
+    return COMPARISONS.map(function (c) { return c; }).filter(function (c) {
+      return ["p1", "p2"].some(function (s) {
+        return c[s] && c[s].personId === personId && c[s].eventId === eventId;
+      });
+    });
   }
 
   function drawMap(markers, trails, focus) {
@@ -424,6 +451,16 @@
     }
     workHtml += "</div>";
 
+    let relatedCmps = "";
+    const cmps = comparisonsOfEvent(p.id, ev.id);
+    if (cmps.length) {
+      relatedCmps = '<div class="card-block"><div class="label">亦见 · 相关比较</div>' +
+        '<div class="work-nav">' + cmps.map(function (c) {
+          return '<button type="button" data-cmp-jump="' + esc(c.id) + '">对读 · ' +
+            esc(c.p1.name) + " × " + esc(c.p2.name) + " · " + esc(c.motif) + "</button>";
+        }).join("") + "</div></div>";
+    }
+
     return '<div class="card-block">' +
       '<div class="label">史笔 · 正史一句</div>' +
       '<div class="card-title">' + esc(p.name) + " · " + esc(ev.title) + "</div>" +
@@ -437,11 +474,16 @@
       '<div class="tags"><span class="tag conf-' + esc(ev.confidence) + '">置信度 ' + esc(ev.confidence) + "</span>" +
       tagHtml(motifLabels, "motif") + tagHtml(moodLabels, "mood") + "</div>" +
       '<div class="hint" style="margin-top:8px">出处：' + esc((ev.sources || []).join("；")) + "</div>" +
-      "</div>" + workHtml + '<div class="footer-note">' + esc(CFG.notice) + "</div>";
+      "</div>" + workHtml + relatedCmps + '<div class="footer-note">' + esc(CFG.notice) + "</div>";
   }
 
   function comparisonCard(cmp) {
     const q = CFG.quadrants[cmp.quadrant] || {};
+    const sideLink = function (side, label) {
+      if (!side || !side.personId) return "";
+      return '<button type="button" class="cmp-link" data-cmp-person="' + esc(side.personId) +
+        '" data-cmp-event="' + esc(side.eventId || "") + '">查看' + label + "完整生平 →</button>";
+    };
     return '<div class="card-block">' +
       '<div class="label">四象限比较</div>' +
       '<div class="card-title">' + esc(cmp.quadrant) + "</div>" +
@@ -449,10 +491,12 @@
       "</div>" +
       '<div class="card-block"><div class="label">甲 · ' + esc(cmp.p1.name) + "</div>" +
       '<div class="card-title" style="font-size:14px">' + esc(cmp.p1.event) + "</div>" +
-      '<div class="card-sub">' + esc(cmp.p1.place || (PLACES[cmp.place] || {}).modern || "") + " · " + esc(cmp.p1.work) + "</div></div>" +
+      '<div class="card-sub">' + esc(cmp.p1.place || (PLACES[cmp.place] || {}).modern || "") + " · " + esc(cmp.p1.work) + "</div>" +
+      sideLink(cmp.p1, "甲") + "</div>" +
       '<div class="card-block"><div class="label">乙 · ' + esc(cmp.p2.name) + "</div>" +
       '<div class="card-title" style="font-size:14px">' + esc(cmp.p2.event) + "</div>" +
-      '<div class="card-sub">' + esc(cmp.p2.place || (PLACES[cmp.place] || {}).modern || "") + " · " + esc(cmp.p2.work) + "</div></div>" +
+      '<div class="card-sub">' + esc(cmp.p2.place || (PLACES[cmp.place] || {}).modern || "") + " · " + esc(cmp.p2.work) + "</div>" +
+      sideLink(cmp.p2, "乙") + "</div>" +
       '<div class="card-block"><div class="label">对读</div>' +
       '<div class="work-text">' + esc(cmp.narrative) + "</div>" +
       '<div class="hint" style="margin-top:8px">置信度：' + esc(cmp.confidence) + " · 出处：" + esc((cmp.sources || []).join("；")) + "</div>" +
@@ -571,10 +615,50 @@
 
   function renderLife() {
     const p = currentPerson();
-    const ev = currentEvent();
     el.leftTitle.textContent = "人物 · 一生";
     renderDynastyChips();
     el.leftContent.innerHTML = renderPersonList() + introCard();
+    el.mapTagText.textContent = "一生 · " + p.name;
+
+    // 人生路线总览：全程轨迹 + 站点一览，URL 携带 route=1 即为可分享的路线短链
+    if (state.routeView) {
+      el.timelineBox.style.display = "none";
+      if (el.btnRoute) el.btnRoute.textContent = "逐站";
+      el.mapTagText.textContent = "人生路线 · " + p.name;
+      const stops = p.events.map(function (e, i) {
+        return '<div class="route-stop" data-route-stop="' + i + '">' +
+          '<span class="yr">' + esc(e.year) + "</span>" +
+          '<span class="t">' + esc(e.title) + "</span>" +
+          '<span class="pl">' + esc((PLACES[e.place] || {}).modern || "") + "</span>" +
+          (e.work ? '<span class="wk">' + esc(workTitle(e)) + "</span>" : "") +
+          "</div>";
+      }).join("");
+      el.rightContent.innerHTML =
+        '<div class="card-block"><div class="label">人生路线 · 共 ' + p.events.length + " 站</div>" +
+        '<div class="card-title">' + esc(p.name) + "（" + esc(p.birth) + "–" + esc(p.death) + "）</div>" +
+        '<div class="hint">此页链接即人生路线短链，复制分享后他人打开可复现全程轨迹。点击任一站进入逐站对读。</div></div>' +
+        '<div class="card-block"><div class="label">站点一览</div><div class="route-stops">' + stops + "</div></div>" +
+        profileCard(p) + '<div class="footer-note">' + esc(CFG.notice) + "</div>";
+      el.rightContent.querySelectorAll("[data-route-stop]").forEach(function (n) {
+        n.addEventListener("click", function () {
+          state.eventIndex = parseInt(n.getAttribute("data-route-stop"), 10);
+          state.routeView = false;
+          if (el.btnRoute) el.btnRoute.textContent = "人生路线";
+          render();
+        });
+      });
+      // 考据规范：置信度「存疑」的节点不落针、不连线
+      const mappable = p.events.filter(function (e) { return (e.confidence || e.conf || "B") !== "存疑"; });
+      drawMap(
+        mappable.map(function (e) { return { id: "r:" + e.id, place: e.place, style: "ink" }; }),
+        [{ places: mappable.map(function (e) { return e.place; }), style: "red" }],
+        null
+      );
+      return;
+    }
+    if (el.btnRoute) el.btnRoute.textContent = "人生路线";
+
+    const ev = currentEvent();
     renderTimeline();
     bindLeftCommon();
     el.rightContent.innerHTML = eventCard(ev, p, state.eventIndex) + profileCard(p);
@@ -591,6 +675,11 @@
         state.eventIndex = 0;
         if (state.playing) stopPlay();
         render();
+      });
+    });
+    el.rightContent.querySelectorAll("[data-cmp-jump]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        jumpToComparison(b.getAttribute("data-cmp-jump"));
       });
     });
     el.mapTagText.textContent = "一生 · " + p.name;
@@ -720,6 +809,20 @@
     });
     const cmp = shown[state.cmpIndex] || shown[0];
     el.rightContent.innerHTML = cmp ? comparisonCard(cmp) : '<div class="card-block"><div class="hint">该象限暂无样板数据。</div></div>';
+    el.rightContent.querySelectorAll("[data-cmp-person]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        const pid = b.getAttribute("data-cmp-person");
+        const eid = b.getAttribute("data-cmp-event");
+        if (eid && eventById(pid, eid)) { jumpToEvent(eid); return; }
+        state.personId = pid;
+        state.eventIndex = 0;
+        state.view = "life";
+        state.routeView = false;
+        if (state.playing) stopPlay();
+        syncViewButtons();
+        render();
+      });
+    });
     if (!cmp) { el.mapTagText.textContent = "对照 · " + state.quadrant; return; }
     el.mapTagText.textContent = "对照 · " + cmp.quadrant;
     const marks = [];
@@ -768,7 +871,7 @@
   function writeUrl() {
     const q = new URLSearchParams();
     q.set("view", state.view);
-    if (state.view === "life") { q.set("person", state.personId); q.set("i", String(state.eventIndex)); }
+    if (state.view === "life") { q.set("person", state.personId); if (!state.routeView) q.set("i", String(state.eventIndex)); if (state.routeView) q.set("route", "1"); }
     if (state.view === "place") q.set("place", state.placeId);
     if (state.view === "time") q.set("year", String(state.year));
     if (state.view === "compare") { q.set("quad", state.quadrant); q.set("cmp", String(state.cmpIndex)); }
@@ -784,6 +887,7 @@
     const v = q.get("view");
     if (v && ["life", "place", "time", "compare"].indexOf(v) >= 0) state.view = v;
     if (q.get("person") && PERSONS.some(function (p) { return p.id === q.get("person"); })) state.personId = q.get("person");
+    state.routeView = q.get("route") === "1";
     if (q.get("i")) state.eventIndex = Math.max(0, parseInt(q.get("i"), 10) || 0);
     if (q.get("place") && PLACES[q.get("place")]) state.placeId = q.get("place");
     if (q.get("year")) state.year = parseInt(q.get("year"), 10) || 1037;
@@ -813,10 +917,18 @@
     el.views.querySelectorAll("[data-view]").forEach(function (b) {
       b.addEventListener("click", function () {
         state.view = b.getAttribute("data-view");
+        state.routeView = false;
         if (state.playing) stopPlay();
         render();
       });
     });
+    if (el.btnRoute) {
+      el.btnRoute.addEventListener("click", function () {
+        state.routeView = !state.routeView;
+        if (state.playing) stopPlay();
+        render();
+      });
+    }
     el.btnPrev.addEventListener("click", function () {
       state.eventIndex = Math.max(0, state.eventIndex - 1);
       render();
