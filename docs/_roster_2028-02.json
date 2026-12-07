@@ -1,0 +1,1385 @@
+{
+  "note": "2028-02 批次新增 100 人名单（与现有 100 人零重复）。birth/death 用公元数字，公元前为负数。prefix 为事件 id 前缀（节点 id = prefix + 01..05）。courtesy/birthplace/intro 由子代理生成。",
+  "groups": [
+    {
+      "label": "g0",
+      "persons": [
+        {
+          "id": "qu_yuan",
+          "name": "屈原",
+          "dynasty": "先秦",
+          "birth": -340,
+          "death": -278,
+          "prefix": "qy",
+          "birthHint": "约前 340（楚丹阳）",
+          "works": [
+            "离骚（节选）",
+            "九歌·湘夫人",
+            "天问（节选）",
+            "九章·涉江",
+            "渔父（节选）"
+          ]
+        },
+        {
+          "id": "song_yu",
+          "name": "宋玉",
+          "dynasty": "先秦",
+          "birth": -298,
+          "death": -222,
+          "prefix": "sy",
+          "birthHint": "约前 298（楚鄢）",
+          "works": [
+            "九辩（节选）",
+            "风赋（节选）",
+            "高唐赋（节选）"
+          ]
+        },
+        {
+          "id": "jing_ke",
+          "name": "荆轲",
+          "dynasty": "先秦",
+          "birth": -250,
+          "death": -227,
+          "prefix": "jkg",
+          "birthHint": "生年无考，约前 250 前后",
+          "works": [
+            "易水歌"
+          ]
+        },
+        {
+          "id": "xiang_yu",
+          "name": "项羽",
+          "dynasty": "秦末",
+          "birth": -232,
+          "death": -202,
+          "prefix": "xy",
+          "birthHint": "前 232（下相）",
+          "works": [
+            "垓下歌"
+          ]
+        },
+        {
+          "id": "liu_bang",
+          "name": "刘邦",
+          "dynasty": "西汉",
+          "birth": -256,
+          "death": -195,
+          "prefix": "lbd",
+          "birthHint": "前 256（沛丰邑中阳里）",
+          "works": [
+            "大风歌",
+            "鸿鹄歌"
+          ]
+        },
+        {
+          "id": "liu_che",
+          "name": "刘彻",
+          "dynasty": "西汉",
+          "birth": -156,
+          "death": -87,
+          "prefix": "lc",
+          "birthHint": "前 156",
+          "works": [
+            "秋风辞",
+            "瓠子歌"
+          ]
+        },
+        {
+          "id": "ban_jieyu",
+          "name": "班婕妤",
+          "dynasty": "西汉",
+          "birth": -48,
+          "death": 6,
+          "prefix": "bny",
+          "birthHint": "约前 48",
+          "works": [
+            "怨歌行（团扇诗，旧题班婕妤）",
+            "自伤赋（节选）"
+          ]
+        },
+        {
+          "id": "ban_gu",
+          "name": "班固",
+          "dynasty": "东汉",
+          "birth": 32,
+          "death": 92,
+          "prefix": "bg",
+          "birthHint": "建武八年",
+          "works": [
+            "咏史",
+            "两都赋（节选）"
+          ]
+        },
+        {
+          "id": "zhang_heng",
+          "name": "张衡",
+          "dynasty": "东汉",
+          "birth": 78,
+          "death": 139,
+          "prefix": "zhh",
+          "birthHint": "建初三年（南阳西鄂）",
+          "works": [
+            "四愁诗（其一）",
+            "归田赋（节选）"
+          ]
+        },
+        {
+          "id": "qin_jia",
+          "name": "秦嘉",
+          "dynasty": "东汉",
+          "birth": 130,
+          "death": 170,
+          "prefix": "qjia",
+          "birthHint": "生卒无确考，约东汉桓帝时",
+          "works": [
+            "赠妇诗三首（其一）"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g1",
+      "persons": [
+        {
+          "id": "cai_yan",
+          "name": "蔡琰",
+          "dynasty": "东汉",
+          "birth": 177,
+          "death": 230,
+          "prefix": "cy",
+          "birthHint": "约熹平六年",
+          "works": [
+            "悲愤诗（节选）",
+            "胡笳十八拍（节选，传）"
+          ]
+        },
+        {
+          "id": "cao_cao",
+          "name": "曹操",
+          "dynasty": "魏",
+          "birth": 155,
+          "death": 220,
+          "prefix": "cc",
+          "birthHint": "永寿元年（沛国谯）",
+          "works": [
+            "短歌行",
+            "观沧海",
+            "龟虽寿",
+            "蒿里行",
+            "步出夏门行（节选）"
+          ]
+        },
+        {
+          "id": "cao_pi",
+          "name": "曹丕",
+          "dynasty": "魏",
+          "birth": 187,
+          "death": 226,
+          "prefix": "cp",
+          "birthHint": "中平四年",
+          "works": [
+            "燕歌行",
+            "杂诗",
+            "芙蓉池作"
+          ]
+        },
+        {
+          "id": "cao_zhi",
+          "name": "曹植",
+          "dynasty": "魏",
+          "birth": 192,
+          "death": 232,
+          "prefix": "czh",
+          "birthHint": "初平三年",
+          "works": [
+            "白马篇",
+            "七哀诗",
+            "野田黄雀行",
+            "赠白马王彪（节选）",
+            "洛神赋（节选）"
+          ]
+        },
+        {
+          "id": "wang_can",
+          "name": "王粲",
+          "dynasty": "魏",
+          "birth": 177,
+          "death": 217,
+          "prefix": "wc",
+          "birthHint": "熹平六年（山阳高平）",
+          "works": [
+            "七哀诗",
+            "登楼赋（节选）"
+          ]
+        },
+        {
+          "id": "ruan_ji",
+          "name": "阮籍",
+          "dynasty": "魏",
+          "birth": 210,
+          "death": 263,
+          "prefix": "rj",
+          "birthHint": "建安十五年（陈留尉氏）",
+          "works": [
+            "咏怀八十二首（其一）",
+            "咏怀（其三十九）"
+          ]
+        },
+        {
+          "id": "ji_kang",
+          "name": "嵇康",
+          "dynasty": "魏",
+          "birth": 223,
+          "death": 262,
+          "prefix": "jkk",
+          "birthHint": "黄初四年（谯国铚县）",
+          "works": [
+            "赠秀才入军（其十四）",
+            "幽愤诗（节选）",
+            "与山巨源绝交书（节选）"
+          ]
+        },
+        {
+          "id": "lu_ji",
+          "name": "陆机",
+          "dynasty": "西晋",
+          "birth": 261,
+          "death": 303,
+          "prefix": "ljj",
+          "birthHint": "吴景帝永安四年（吴郡华亭）",
+          "works": [
+            "赴洛阳道中作",
+            "猛虎行",
+            "文赋（节选）"
+          ]
+        },
+        {
+          "id": "pan_yue",
+          "name": "潘岳",
+          "dynasty": "西晋",
+          "birth": 247,
+          "death": 300,
+          "prefix": "py",
+          "birthHint": "正始八年（荥阳中牟）",
+          "works": [
+            "悼亡诗三首（其一）",
+            "秋兴赋（节选）"
+          ]
+        },
+        {
+          "id": "zuo_si",
+          "name": "左思",
+          "dynasty": "西晋",
+          "birth": 250,
+          "death": 305,
+          "prefix": "zs",
+          "birthHint": "约太始年间（临淄）",
+          "works": [
+            "咏史八首（其二）",
+            "咏史（其五）",
+            "三都赋序（节选）"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g2",
+      "persons": [
+        {
+          "id": "zhang_han",
+          "name": "张翰",
+          "dynasty": "西晋",
+          "birth": 260,
+          "death": 315,
+          "prefix": "zhn",
+          "birthHint": "生卒无确考，约吴景帝—晋愍帝间",
+          "works": [
+            "思吴江歌",
+            "杂诗"
+          ]
+        },
+        {
+          "id": "liu_kun",
+          "name": "刘琨",
+          "dynasty": "西晋",
+          "birth": 271,
+          "death": 318,
+          "prefix": "lkk",
+          "birthHint": "咸宁二年（中山魏昌）",
+          "works": [
+            "扶风歌",
+            "重赠卢谌",
+            "答卢谌（节选）"
+          ]
+        },
+        {
+          "id": "guo_pu",
+          "name": "郭璞",
+          "dynasty": "东晋",
+          "birth": 276,
+          "death": 324,
+          "prefix": "gp",
+          "birthHint": "咸宁二年（河东闻喜）",
+          "works": [
+            "游仙诗十四首（其一）",
+            "江赋（节选）"
+          ]
+        },
+        {
+          "id": "wang_xizhi",
+          "name": "王羲之",
+          "dynasty": "东晋",
+          "birth": 303,
+          "death": 361,
+          "prefix": "wxz",
+          "birthHint": "太安二年（琅琊临沂）",
+          "works": [
+            "兰亭诗（其一）",
+            "兰亭集序（节选）"
+          ]
+        },
+        {
+          "id": "xie_daoyun",
+          "name": "谢道韫",
+          "dynasty": "东晋",
+          "birth": 349,
+          "death": 405,
+          "prefix": "xdy",
+          "birthHint": "生卒无确考，约东晋中后期",
+          "works": [
+            "泰山吟",
+            "拟嵇中散咏松"
+          ]
+        },
+        {
+          "id": "tao_yuanming",
+          "name": "陶渊明",
+          "dynasty": "东晋",
+          "birth": 365,
+          "death": 427,
+          "prefix": "tym",
+          "birthHint": "兴宁三年（浔阳柴桑）",
+          "works": [
+            "归园田居（其一）",
+            "饮酒（其五）",
+            "桃花源记并诗（节选）",
+            "归去来兮辞（节选）",
+            "读山海经（其一）"
+          ]
+        },
+        {
+          "id": "xie_lingyun",
+          "name": "谢灵运",
+          "dynasty": "刘宋",
+          "birth": 385,
+          "death": 433,
+          "prefix": "xly",
+          "birthHint": "太元十年（会稽始宁）",
+          "works": [
+            "登池上楼",
+            "石壁精舍还湖中作",
+            "登江中孤屿"
+          ]
+        },
+        {
+          "id": "yan_yanzhi",
+          "name": "颜延之",
+          "dynasty": "刘宋",
+          "birth": 384,
+          "death": 456,
+          "prefix": "yyz",
+          "birthHint": "太元九年（琅琊临沂）",
+          "works": [
+            "五君咏（阮步兵）",
+            "北使洛"
+          ]
+        },
+        {
+          "id": "bao_zhao",
+          "name": "鲍照",
+          "dynasty": "刘宋",
+          "birth": 414,
+          "death": 466,
+          "prefix": "bzh",
+          "birthHint": "约义熙十年（东海）",
+          "works": [
+            "拟行路难（其四）",
+            "代出自蓟北门行",
+            "梅花落"
+          ]
+        },
+        {
+          "id": "xie_tiao",
+          "name": "谢朓",
+          "dynasty": "南齐",
+          "birth": 464,
+          "death": 499,
+          "prefix": "xtiao",
+          "birthHint": "甲子年（陈郡阳夏）",
+          "works": [
+            "晚登三山还望京邑",
+            "之宣城郡出新林浦向板桥",
+            "玉阶怨"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g3",
+      "persons": [
+        {
+          "id": "shen_yue",
+          "name": "沈约",
+          "dynasty": "梁",
+          "birth": 441,
+          "death": 513,
+          "prefix": "shy",
+          "birthHint": "元嘉十八年（吴兴武康）",
+          "works": [
+            "别范安成",
+            "咏湖中雁",
+            "伤谢朓"
+          ]
+        },
+        {
+          "id": "jiang_yan",
+          "name": "江淹",
+          "dynasty": "梁",
+          "birth": 444,
+          "death": 505,
+          "prefix": "jy",
+          "birthHint": "元嘉二十一年（济阳考城）",
+          "works": [
+            "望荆山",
+            "休上人怨别",
+            "恨赋（节选）"
+          ]
+        },
+        {
+          "id": "he_xun",
+          "name": "何逊",
+          "dynasty": "梁",
+          "birth": 470,
+          "death": 519,
+          "prefix": "hx",
+          "birthHint": "生卒无确考，约泰始—天监间",
+          "works": [
+            "临行与故游夜别",
+            "相送",
+            "扬州法曹梅花盛开"
+          ]
+        },
+        {
+          "id": "wu_jun",
+          "name": "吴均",
+          "dynasty": "梁",
+          "birth": 469,
+          "death": 520,
+          "prefix": "wjj",
+          "birthHint": "泰始五年（吴兴故鄣）",
+          "works": [
+            "山中杂诗",
+            "与朱元思书（节选）",
+            "咏柳"
+          ]
+        },
+        {
+          "id": "tao_hongjing",
+          "name": "陶弘景",
+          "dynasty": "梁",
+          "birth": 456,
+          "death": 536,
+          "prefix": "thj",
+          "birthHint": "孝建三年（丹阳秣陵）",
+          "works": [
+            "诏问山中何所有赋诗以答"
+          ]
+        },
+        {
+          "id": "yin_keng",
+          "name": "阴铿",
+          "dynasty": "陈",
+          "birth": 511,
+          "death": 563,
+          "prefix": "yk",
+          "birthHint": "生卒无确考，约梁天监—陈天嘉间",
+          "works": [
+            "晚出新亭",
+            "江津送刘光禄不及"
+          ]
+        },
+        {
+          "id": "xu_ling",
+          "name": "徐陵",
+          "dynasty": "陈",
+          "birth": 507,
+          "death": 583,
+          "prefix": "xl",
+          "birthHint": "天监六年（东海郯）",
+          "works": [
+            "别毛永嘉",
+            "出自蓟北门行"
+          ]
+        },
+        {
+          "id": "wen_zisheng",
+          "name": "温子昇",
+          "dynasty": "北魏",
+          "birth": 495,
+          "death": 547,
+          "prefix": "wzs",
+          "birthHint": "太和十九年（济阴冤句）",
+          "works": [
+            "捣衣诗",
+            "白鼻騧"
+          ]
+        },
+        {
+          "id": "wang_bao_bz",
+          "name": "王褒",
+          "dynasty": "北周",
+          "birth": 513,
+          "death": 576,
+          "prefix": "wbz",
+          "birthHint": "生年约梁天监间（琅琊临沂）",
+          "works": [
+            "渡河北",
+            "关山篇"
+          ]
+        },
+        {
+          "id": "yu_xin",
+          "name": "庾信",
+          "dynasty": "北周",
+          "birth": 513,
+          "death": 581,
+          "prefix": "yx",
+          "birthHint": "天监十二年（南阳新野）",
+          "works": [
+            "拟咏怀二十七首（其七）",
+            "重别周尚书",
+            "寄王琳",
+            "哀江南赋序（节选）"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g4",
+      "persons": [
+        {
+          "id": "lu_sidao",
+          "name": "卢思道",
+          "dynasty": "隋",
+          "birth": 535,
+          "death": 586,
+          "prefix": "lsd",
+          "birthHint": "约大同元年（范阳涿）",
+          "works": [
+            "从军行",
+            "听鸣蝉篇"
+          ]
+        },
+        {
+          "id": "xue_daoheng",
+          "name": "薛道衡",
+          "dynasty": "隋",
+          "birth": 540,
+          "death": 609,
+          "prefix": "xdh",
+          "birthHint": "大同六年（河东汾阴）",
+          "works": [
+            "昔昔盐",
+            "人日思归",
+            "出塞（节选）"
+          ]
+        },
+        {
+          "id": "yang_su",
+          "name": "杨素",
+          "dynasty": "隋",
+          "birth": 544,
+          "death": 606,
+          "prefix": "ysu",
+          "birthHint": "兴和二年（弘农华阴）",
+          "works": [
+            "山斋独坐赠薛内史",
+            "赠薛播州（其十四）"
+          ]
+        },
+        {
+          "id": "wang_ji",
+          "name": "王绩",
+          "dynasty": "唐",
+          "birth": 589,
+          "death": 644,
+          "prefix": "wji",
+          "birthHint": "约开皇九年（绛州龙门）",
+          "works": [
+            "野望",
+            "秋夜喜遇王处士",
+            "独坐"
+          ]
+        },
+        {
+          "id": "song_zhiwen",
+          "name": "宋之问",
+          "dynasty": "唐",
+          "birth": 656,
+          "death": 712,
+          "prefix": "szw",
+          "birthHint": "约显庆元年（汾州）",
+          "works": [
+            "度大庾岭",
+            "题大庾岭北驿",
+            "渡汉江"
+          ]
+        },
+        {
+          "id": "shen_quanqi",
+          "name": "沈佺期",
+          "dynasty": "唐",
+          "birth": 656,
+          "death": 713,
+          "prefix": "shq",
+          "birthHint": "约显庆元年（相州内黄）",
+          "works": [
+            "独不见",
+            "夜宿七盘岭"
+          ]
+        },
+        {
+          "id": "du_shenyan",
+          "name": "杜审言",
+          "dynasty": "唐",
+          "birth": 645,
+          "death": 708,
+          "prefix": "dsy",
+          "birthHint": "约大贞观末—咸亨间（襄州襄阳，迁河南巩县）",
+          "works": [
+            "和晋陵陆丞早春游望",
+            "登襄阳城"
+          ]
+        },
+        {
+          "id": "li_qiao",
+          "name": "李峤",
+          "dynasty": "唐",
+          "birth": 645,
+          "death": 713,
+          "prefix": "lqiao",
+          "birthHint": "大贞观十九年后（赵州赞皇）",
+          "works": [
+            "风",
+            "中秋月"
+          ]
+        },
+        {
+          "id": "su_weidao",
+          "name": "苏味道",
+          "dynasty": "唐",
+          "birth": 648,
+          "death": 705,
+          "prefix": "swd",
+          "birthHint": "武德后（赵州栾城）",
+          "works": [
+            "正月十五夜"
+          ]
+        },
+        {
+          "id": "liu_xiyi",
+          "name": "刘希夷",
+          "dynasty": "唐",
+          "birth": 651,
+          "death": 679,
+          "prefix": "lxy",
+          "birthHint": "生卒无确考，一说约 651—679",
+          "works": [
+            "代悲白头翁"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g5",
+      "persons": [
+        {
+          "id": "zhang_yue",
+          "name": "张说",
+          "dynasty": "唐",
+          "birth": 667,
+          "death": 731,
+          "prefix": "zshuo",
+          "birthHint": "乾封二年（洛阳）",
+          "works": [
+            "幽州夜饮",
+            "岳州行郡竹篱"
+          ]
+        },
+        {
+          "id": "wang_han",
+          "name": "王翰",
+          "dynasty": "唐",
+          "birth": 687,
+          "death": 726,
+          "prefix": "wh",
+          "birthHint": "生卒无确考，约垂拱—开元间（并州晋阳）",
+          "works": [
+            "凉州词二首（其一）"
+          ]
+        },
+        {
+          "id": "cui_hu",
+          "name": "崔护",
+          "dynasty": "唐",
+          "birth": 772,
+          "death": 831,
+          "prefix": "chh",
+          "birthHint": "大历七年",
+          "works": [
+            "题都城南庄"
+          ]
+        },
+        {
+          "id": "zhang_hu",
+          "name": "张祜",
+          "dynasty": "唐",
+          "birth": 785,
+          "death": 852,
+          "prefix": "zhhu",
+          "birthHint": "生卒无确考，约贞元—大中间",
+          "works": [
+            "宫词",
+            "题金陵渡",
+            "集灵台"
+          ]
+        },
+        {
+          "id": "luo_yin",
+          "name": "罗隐",
+          "dynasty": "唐",
+          "birth": 833,
+          "death": 909,
+          "prefix": "lyin",
+          "birthHint": "大和七年（杭州新城）",
+          "works": [
+            "蜂",
+            "自遣",
+            "雪"
+          ]
+        },
+        {
+          "id": "pi_rixiu",
+          "name": "皮日休",
+          "dynasty": "唐",
+          "birth": 834,
+          "death": 883,
+          "prefix": "prx",
+          "birthHint": "约大和八年（襄阳）",
+          "works": [
+            "汴河怀古（其二）",
+            "咏蟹"
+          ]
+        },
+        {
+          "id": "lu_guimeng",
+          "name": "陆龟蒙",
+          "dynasty": "唐",
+          "birth": 830,
+          "death": 881,
+          "prefix": "lgm",
+          "birthHint": "生年无确考（苏州）",
+          "works": [
+            "白莲",
+            "别离"
+          ]
+        },
+        {
+          "id": "si_kongtu",
+          "name": "司空图",
+          "dynasty": "唐",
+          "birth": 837,
+          "death": 908,
+          "prefix": "skt",
+          "birthHint": "开成二年（河中虞乡）",
+          "works": [
+            "二十四诗品（节选）",
+            "独望"
+          ]
+        },
+        {
+          "id": "han_wo",
+          "name": "韩偓",
+          "dynasty": "唐",
+          "birth": 842,
+          "death": 923,
+          "prefix": "hwo",
+          "birthHint": "会昌二年（京兆万年）",
+          "works": [
+            "已凉",
+            "春尽"
+          ]
+        },
+        {
+          "id": "du_xunhe",
+          "name": "杜荀鹤",
+          "dynasty": "唐",
+          "birth": 846,
+          "death": 904,
+          "prefix": "dxh",
+          "birthHint": "会昌六年（池州石埭）",
+          "works": [
+            "山中寡妇",
+            "小松"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g6",
+      "persons": [
+        {
+          "id": "li_ye",
+          "name": "李冶",
+          "dynasty": "唐",
+          "birth": 720,
+          "death": 784,
+          "prefix": "lye",
+          "birthHint": "生年无确考（吴兴）",
+          "works": [
+            "寄朱放",
+            "相思怨"
+          ]
+        },
+        {
+          "id": "wang_yucheng",
+          "name": "王禹偁",
+          "dynasty": "宋",
+          "birth": 954,
+          "death": 1001,
+          "prefix": "wyc",
+          "birthHint": "显德元年（济州钜野）",
+          "works": [
+            "村行",
+            "畲田调（其一）"
+          ]
+        },
+        {
+          "id": "kou_zhun",
+          "name": "寇准",
+          "dynasty": "宋",
+          "birth": 961,
+          "death": 1023,
+          "prefix": "kzh",
+          "birthHint": "建隆二年（华州下邽）",
+          "works": [
+            "书河上亭壁",
+            "江南春·波渺渺"
+          ]
+        },
+        {
+          "id": "fan_zhongyan",
+          "name": "范仲淹",
+          "dynasty": "宋",
+          "birth": 989,
+          "death": 1052,
+          "prefix": "fzy",
+          "birthHint": "端拱二年（苏州吴县）",
+          "works": [
+            "渔家傲·秋思",
+            "苏幕遮·怀旧",
+            "御街行·秋日怀旧"
+          ]
+        },
+        {
+          "id": "wang_ling",
+          "name": "王令",
+          "dynasty": "宋",
+          "birth": 1032,
+          "death": 1059,
+          "prefix": "wl",
+          "birthHint": "明道元年（广陵）",
+          "works": [
+            "暑旱苦热",
+            "春游"
+          ]
+        },
+        {
+          "id": "he_zhu",
+          "name": "贺铸",
+          "dynasty": "宋",
+          "birth": 1052,
+          "death": 1125,
+          "prefix": "hzh",
+          "birthHint": "皇祐四年（卫州）",
+          "works": [
+            "青玉案·凌波不过横塘路",
+            "鹧鸪天·重过阊门万事非",
+            "芳心苦·杨柳回塘"
+          ]
+        },
+        {
+          "id": "lv_benzhong",
+          "name": "吕本中",
+          "dynasty": "宋",
+          "birth": 1084,
+          "death": 1145,
+          "prefix": "lbz",
+          "birthHint": "元丰七年（寿州）",
+          "works": [
+            "采桑子·恨君不似江楼月",
+            "兵乱后杂诗"
+          ]
+        },
+        {
+          "id": "zeng_ji",
+          "name": "曾几",
+          "dynasty": "宋",
+          "birth": 1085,
+          "death": 1166,
+          "prefix": "zjj",
+          "birthHint": "元丰八年（赣州）",
+          "works": [
+            "三衢道中",
+            "大雨苗苏"
+          ]
+        },
+        {
+          "id": "zhu_shuzhen",
+          "name": "朱淑真",
+          "dynasty": "宋",
+          "birth": 1135,
+          "death": 1180,
+          "prefix": "zsz",
+          "birthHint": "生卒无定说，约南宋初",
+          "works": [
+            "减字木兰花·春怨",
+            "秋日"
+          ]
+        },
+        {
+          "id": "shi_dazu",
+          "name": "史达祖",
+          "dynasty": "宋",
+          "birth": 1163,
+          "death": 1220,
+          "prefix": "sdz",
+          "birthHint": "生卒无确考，约隆兴—嘉定间（汴人，居杭州）",
+          "works": [
+            "双双燕·咏燕",
+            "东风第一枝·咏春雪"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g7",
+      "persons": [
+        {
+          "id": "bai_pu",
+          "name": "白朴",
+          "dynasty": "元",
+          "birth": 1226,
+          "death": 1306,
+          "prefix": "bp",
+          "birthHint": "金正大三年（真定）",
+          "works": [
+            "天净沙·春",
+            "天净沙·秋",
+            "驻马听·吹"
+          ]
+        },
+        {
+          "id": "guan_hanqing",
+          "name": "关汉卿",
+          "dynasty": "元",
+          "birth": 1234,
+          "death": 1300,
+          "prefix": "ghq",
+          "birthHint": "生卒无确考，约金末—元大德间（大都）",
+          "works": [
+            "一枝花·不伏老（节选）",
+            "四块玉·闲适"
+          ]
+        },
+        {
+          "id": "yelv_chucai",
+          "name": "耶律楚材",
+          "dynasty": "元",
+          "birth": 1190,
+          "death": 1244,
+          "prefix": "ylc",
+          "birthHint": "金明昌元年",
+          "works": [
+            "西域河中十咏（其一）",
+            "过阴山和人韵（节选）"
+          ]
+        },
+        {
+          "id": "liu_yin",
+          "name": "刘因",
+          "dynasty": "元",
+          "birth": 1249,
+          "death": 1293,
+          "prefix": "liuy",
+          "birthHint": "己巳年（保定容城）",
+          "works": [
+            "白沟",
+            "观梅有感"
+          ]
+        },
+        {
+          "id": "zhang_yanghao",
+          "name": "张养浩",
+          "dynasty": "元",
+          "birth": 1270,
+          "death": 1329,
+          "prefix": "zyh",
+          "birthHint": "至元七年（济南）",
+          "works": [
+            "山坡羊·潼关怀古",
+            "水仙子·咏江南"
+          ]
+        },
+        {
+          "id": "guan_yunshi",
+          "name": "贯云石",
+          "dynasty": "元",
+          "birth": 1286,
+          "death": 1324,
+          "prefix": "gys",
+          "birthHint": "至元二十三年（畏吾儿，居杭州）",
+          "works": [
+            "清江引·立春",
+            "清江引·惜别"
+          ]
+        },
+        {
+          "id": "qiao_ji",
+          "name": "乔吉",
+          "dynasty": "元",
+          "birth": 1280,
+          "death": 1345,
+          "prefix": "qjii",
+          "birthHint": "生年约至元间（太原）",
+          "works": [
+            "水仙子·重观瀑布",
+            "折桂令·丙子游越怀古"
+          ]
+        },
+        {
+          "id": "wang_mian",
+          "name": "王冕",
+          "dynasty": "元",
+          "birth": 1287,
+          "death": 1359,
+          "prefix": "wm",
+          "birthHint": "至元二十四年（诸暨）",
+          "works": [
+            "墨梅",
+            "白梅"
+          ]
+        },
+        {
+          "id": "liu_ji",
+          "name": "刘基",
+          "dynasty": "明",
+          "birth": 1311,
+          "death": 1375,
+          "prefix": "lji",
+          "birthHint": "至大四年（处州青田）",
+          "works": [
+            "古戍",
+            "五月十九日大雨"
+          ]
+        },
+        {
+          "id": "yang_ji",
+          "name": "杨基",
+          "dynasty": "明",
+          "birth": 1327,
+          "death": 1383,
+          "prefix": "yji",
+          "birthHint": "生卒无确考，约天历—洪武间（苏州）",
+          "works": [
+            "天平山中",
+            "岳阳楼"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g8",
+      "persons": [
+        {
+          "id": "tang_yin",
+          "name": "唐寅",
+          "dynasty": "明",
+          "birth": 1470,
+          "death": 1524,
+          "prefix": "ty",
+          "birthHint": "成化六年（苏州）",
+          "works": [
+            "桃花庵歌",
+            "感怀",
+            "言志"
+          ]
+        },
+        {
+          "id": "wen_zhengming",
+          "name": "文徵明",
+          "dynasty": "明",
+          "birth": 1470,
+          "death": 1559,
+          "prefix": "wzm",
+          "birthHint": "成化六年（苏州）",
+          "works": [
+            "新晴",
+            "感怀"
+          ]
+        },
+        {
+          "id": "li_mengyang",
+          "name": "李梦阳",
+          "dynasty": "明",
+          "birth": 1473,
+          "death": 1529,
+          "prefix": "lmy",
+          "birthHint": "成化九年（庆阳，徙开封）",
+          "works": [
+            "秋望",
+            "台盘岭"
+          ]
+        },
+        {
+          "id": "he_jingming",
+          "name": "何景明",
+          "dynasty": "明",
+          "birth": 1483,
+          "death": 1521,
+          "prefix": "hjm",
+          "birthHint": "成化十九年（信阳）",
+          "works": [
+            "竹枝词",
+            "鲥鱼"
+          ]
+        },
+        {
+          "id": "xu_wei",
+          "name": "徐渭",
+          "dynasty": "明",
+          "birth": 1521,
+          "death": 1593,
+          "prefix": "xw",
+          "birthHint": "正德十六年（山阴）",
+          "works": [
+            "题《墨葡萄图》",
+            "王元章倒枝梅画"
+          ]
+        },
+        {
+          "id": "wang_shizhen",
+          "name": "王世贞",
+          "dynasty": "明",
+          "birth": 1526,
+          "death": 1590,
+          "prefix": "wshzh",
+          "birthHint": "嘉靖五年（太仓）",
+          "works": [
+            "登太白楼",
+            "戚将军赠宝剑歌"
+          ]
+        },
+        {
+          "id": "yuan_zongdao",
+          "name": "袁宗道",
+          "dynasty": "明",
+          "birth": 1560,
+          "death": 1600,
+          "prefix": "yzd",
+          "birthHint": "嘉靖三十九年（公安）",
+          "works": [
+            "北戴斗方伯",
+            "白鹿洞"
+          ]
+        },
+        {
+          "id": "zhong_xing",
+          "name": "钟惺",
+          "dynasty": "明",
+          "birth": 1574,
+          "death": 1624,
+          "prefix": "zhong",
+          "birthHint": "万历二年（竟陵）",
+          "works": [
+            "宿浦口曹氏草堂",
+            "登黄鹤楼"
+          ]
+        },
+        {
+          "id": "chen_zilong",
+          "name": "陈子龙",
+          "dynasty": "明",
+          "birth": 1608,
+          "death": 1647,
+          "prefix": "czl",
+          "birthHint": "万历三十六年（松江华亭）",
+          "works": [
+            "秋日杂感（其二）",
+            "山花子·春愁"
+          ]
+        },
+        {
+          "id": "xia_wanchun",
+          "name": "夏完淳",
+          "dynasty": "明",
+          "birth": 1631,
+          "death": 1647,
+          "prefix": "xwc",
+          "birthHint": "崇祯四年（松江华亭）",
+          "works": [
+            "别云间",
+            "秋夜感怀"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "g9",
+      "persons": [
+        {
+          "id": "wang_shizhen2",
+          "name": "王士禛",
+          "dynasty": "清",
+          "birth": 1634,
+          "death": 1711,
+          "prefix": "wszh",
+          "birthHint": "崇祯七年（新城）",
+          "works": [
+            "真州绝句（其四）",
+            "秋柳（其一）"
+          ]
+        },
+        {
+          "id": "chen_weisong",
+          "name": "陈维崧",
+          "dynasty": "清",
+          "birth": 1625,
+          "death": 1682,
+          "prefix": "cws",
+          "birthHint": "天启五年（宜兴）",
+          "works": [
+            "贺新郎·纤夫词",
+            "点绛唇·夜宿临洺驿"
+          ]
+        },
+        {
+          "id": "zha_shenxing",
+          "name": "查慎行",
+          "dynasty": "清",
+          "birth": 1650,
+          "death": 1727,
+          "prefix": "zsx",
+          "birthHint": "顺治七年（海宁）",
+          "works": [
+            "舟夜书所见",
+            "中新淦道中"
+          ]
+        },
+        {
+          "id": "yuan_mei",
+          "name": "袁枚",
+          "dynasty": "清",
+          "birth": 1716,
+          "death": 1798,
+          "prefix": "ym",
+          "birthHint": "康熙五十五年（杭州钱塘）",
+          "works": [
+            "所见",
+            "苔",
+            "湖上杂诗"
+          ]
+        },
+        {
+          "id": "jiang_shiquan",
+          "name": "蒋士铨",
+          "dynasty": "清",
+          "birth": 1725,
+          "death": 1785,
+          "prefix": "jsq",
+          "birthHint": "雍正三年（铅山）",
+          "works": [
+            "岁暮到家",
+            "远游"
+          ]
+        },
+        {
+          "id": "zhao_yi",
+          "name": "赵翼",
+          "dynasty": "清",
+          "birth": 1727,
+          "death": 1814,
+          "prefix": "zhyi",
+          "birthHint": "雍正五年（阳湖）",
+          "works": [
+            "论诗五首（其二）",
+            "野步"
+          ]
+        },
+        {
+          "id": "huang_jingren",
+          "name": "黄景仁",
+          "dynasty": "清",
+          "birth": 1749,
+          "death": 1783,
+          "prefix": "hjr",
+          "birthHint": "乾隆十四年（武进）",
+          "works": [
+            "杂感",
+            "别老母",
+            "癸巳除夕偶成"
+          ]
+        },
+        {
+          "id": "zhang_wentao",
+          "name": "张问陶",
+          "dynasty": "清",
+          "birth": 1764,
+          "death": 1814,
+          "prefix": "zwt",
+          "birthHint": "乾隆二十九年（遂宁）",
+          "works": [
+            "芦沟",
+            "出栈"
+          ]
+        },
+        {
+          "id": "su_manshu",
+          "name": "苏曼殊",
+          "dynasty": "近代",
+          "birth": 1884,
+          "death": 1918,
+          "prefix": "sms",
+          "birthHint": "光绪十年（日本横滨）",
+          "works": [
+            "过蒲田",
+            "春雨"
+          ]
+        },
+        {
+          "id": "liu_yazi",
+          "name": "柳亚子",
+          "dynasty": "近代",
+          "birth": 1887,
+          "death": 1958,
+          "prefix": "lyz",
+          "birthHint": "光绪十三年（吴江分湖）",
+          "works": [
+            "题《天石百上行》",
+            "怀人诗"
+          ]
+        }
+      ]
+    }
+  ]
+}

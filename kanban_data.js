@@ -2,12 +2,12 @@
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
   "project": "Poets in the Annals · 史笔诗心",
-  "updated": "2026-12-02 13:40",
+  "updated": "2026-12-07 14:30",
   "summary": {
-    "total": 46,
-    "done": 39,
+    "total": 49,
+    "done": 41,
     "doing": 0,
-    "todo": 7,
+    "todo": 8,
     "blocked": 0
   },
   "tasks": [
@@ -424,6 +424,33 @@ window.KANBAN_DATA = {
       "status": "已完成",
       "owner": "WorkBuddy",
       "updated": "2026-12-02"
+    },
+    {
+      "id": "P7-1",
+      "phase": "P7 扩至 200 人",
+      "title": "新增 100 位诗人（先秦—近代）",
+      "desc": "2028-02 批次：先秦两汉/魏晋/南北朝隋/唐宋金元明清近代全线覆盖，每人 5 个代表节点；+500 节点/+206 系年作品/+186 地点；校验 0 错误。",
+      "status": "已完成",
+      "owner": "WorkBuddy",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "P7-2",
+      "phase": "P7 扩至 200 人",
+      "title": "公元前纪年支持与朝代动态分组",
+      "desc": "fmtYear 负数年份显示「前X年」，时间轴/卡片/路线/一时视角全适配；人物列表分组按最早生年动态排序（先秦→近代）。",
+      "status": "已完成",
+      "owner": "WorkBuddy",
+      "updated": "2026-12-07"
+    },
+    {
+      "id": "P7-3",
+      "phase": "P7 扩至 200 人",
+      "title": "新增人物骨架补齐（5→10 节点）",
+      "desc": "100 位新增人物为骨架级（各 5 节点），后续逐批补齐至 10 节点；比较图谱未纳入新人物，后续扩充。",
+      "status": "待办",
+      "owner": "WorkBuddy",
+      "updated": "2026-12-07"
     }
   ]
 };

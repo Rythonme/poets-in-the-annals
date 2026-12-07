@@ -105,6 +105,13 @@
     });
   }
 
+  // 公元前纪年：负数年份显示为「前 X 年」，用于先秦两汉人物
+  function fmtYear(y) {
+    const n = Number(y);
+    if (isNaN(n)) return String(y == null ? "" : y);
+    return n < 0 ? "前" + (-n) : String(n);
+  }
+
   function person(id) { return PERSONS.find(function (p) { return p.id === id; }) || PERSONS[0]; }
   function currentPerson() { return person(state.personId); }
   function currentEvent() {
@@ -425,7 +432,7 @@
     if (ev.work) {
       const gloss = glossOf(ev.work);
       workHtml += '<div class="card-title">' + esc(ev.work.title) + "</div>" +
-        '<div class="card-sub">约 ' + esc(ev.work.year) + " 年 · 作于「" + esc(pl.ancient || pl.modern || "") + "」</div>" +
+        '<div class="card-sub">约 ' + fmtYear(ev.work.year) + " 年 · 作于「" + esc(pl.ancient || pl.modern || "") + "」</div>" +
         '<div class="work-original">' + esc(ev.work.text) + "</div>";
       if (gloss) {
         workHtml += '<div class="work-gloss-label">释义</div><div class="work-gloss">' + esc(gloss) + "</div>";
@@ -446,7 +453,7 @@
     if (otherWorks.length) {
       workHtml += '<div class="work-nav">' + otherWorks.slice(0, 8).map(function (x) {
         return '<button type="button" data-work-i="' + x.i + '">' +
-          esc(workTitle(x.e)) + " · " + esc(x.e.year) + "</button>";
+          esc(workTitle(x.e)) + " · " + fmtYear(x.e.year) + "</button>";
       }).join("") + "</div>";
     }
     workHtml += "</div>";
@@ -464,7 +471,7 @@
     return '<div class="card-block">' +
       '<div class="label">史笔 · 正史一句</div>' +
       '<div class="card-title">' + esc(p.name) + " · " + esc(ev.title) + "</div>" +
-      '<div class="card-sub">' + esc(ev.year) + " 年 · " + esc(ev.era) + " · " + esc(p.dynasty) + "</div>" +
+      '<div class="card-sub">' + fmtYear(ev.year) + " 年 · " + esc(ev.era) + " · " + esc(p.dynasty) + "</div>" +
       '<div class="quote">' + esc(ev.historyQuote) + "</div>" +
       '<div class="quote-source">—— ' + esc(ev.historySource) + "</div>" +
       '<div class="field"><span class="k">古地名</span><span class="v">' + esc(pl.ancient || "") + "</span></div>" +
@@ -539,11 +546,14 @@
       : "共 <b>" + list.length + "</b> 位诗人 · 按" +
         (state.sort === "name" ? "姓名" : state.sort === "events" ? "节点数" : "生年") + "排列";
 
-    const order = ["唐", "五代南唐", "宋", "近代"];
-    const dynSet = {};
-    list.forEach(function (p) { dynSet[p.dynasty] = 1; });
-    const groupNames = order.filter(function (d) { return dynSet[d]; })
-      .concat(Object.keys(dynSet).filter(function (d) { return order.indexOf(d) < 0; }));
+    // 朝代分组：按各组最早生年动态排序，支持先秦—近代全时段
+    const dynMinBirth = {};
+    list.forEach(function (p) {
+      if (!(p.dynasty in dynMinBirth) || p.birth < dynMinBirth[p.dynasty]) dynMinBirth[p.dynasty] = p.birth;
+    });
+    const groupNames = Object.keys(dynMinBirth).sort(function (a, b) {
+      return dynMinBirth[a] - dynMinBirth[b];
+    });
     const items = groupNames.map(function (dyn) {
       const gl = list.filter(function (p) { return p.dynasty === dyn; });
       const collapsed = !!state.collapsed[dyn];
@@ -553,7 +563,7 @@
           const hit = q ? p.events.find(function (e) { return workTitle(e).toLowerCase().indexOf(q.toLowerCase()) >= 0; }) : null;
           return '<div class="person-item' + (p.id === state.personId ? " active" : "") +
             '" data-person="' + esc(p.id) + '"><div class="name">' + highlight(p.name, q) +
-            '</div><div class="meta">' + esc(p.birth) + "–" + esc(p.death) + " · " + p.events.length + "节点</div>" +
+            '</div><div class="meta">' + fmtYear(p.birth) + "–" + fmtYear(p.death) + " · " + p.events.length + "节点</div>" +
             (hit ? '<div class="work-hit">作品命中：<em>' + esc(workTitle(hit)) + "</em></div>" : "") +
             "</div>";
         }).join(""));
@@ -568,11 +578,11 @@
     el.yearRange.max = String(p.events.length - 1);
     el.yearRange.value = String(state.eventIndex);
     const ev = currentEvent();
-    el.yearLabel.textContent = ev.year + " 年 · " + ev.era;
+    el.yearLabel.textContent = fmtYear(ev.year) + " 年 · " + ev.era;
     el.eventList.innerHTML = p.events.map(function (e, i) {
       return '<div class="event-item' + (i === state.eventIndex ? " active" : "") +
         (e.confidence === "C" ? " conf-C" : "") + '" data-i="' + i + '">' +
-        '<span class="yr">' + esc(e.year) + '</span><span>' + esc(e.title) + "</span></div>";
+        '<span class="yr">' + fmtYear(e.year) + '</span><span>' + esc(e.title) + "</span></div>";
     }).join("");
     // 横向站点条：让当前站点保持在可视范围内
     const activeStop = el.eventList.querySelector(".event-item.active");
@@ -627,7 +637,7 @@
       el.mapTagText.textContent = "人生路线 · " + p.name;
       const stops = p.events.map(function (e, i) {
         return '<div class="route-stop" data-route-stop="' + i + '">' +
-          '<span class="yr">' + esc(e.year) + "</span>" +
+          '<span class="yr">' + fmtYear(e.year) + "</span>" +
           '<span class="t">' + esc(e.title) + "</span>" +
           '<span class="pl">' + esc((PLACES[e.place] || {}).modern || "") + "</span>" +
           (e.work ? '<span class="wk">' + esc(workTitle(e)) + "</span>" : "") +
@@ -635,7 +645,7 @@
       }).join("");
       el.rightContent.innerHTML =
         '<div class="card-block"><div class="label">人生路线 · 共 ' + p.events.length + " 站</div>" +
-        '<div class="card-title">' + esc(p.name) + "（" + esc(p.birth) + "–" + esc(p.death) + "）</div>" +
+        '<div class="card-title">' + esc(p.name) + "（" + fmtYear(p.birth) + "–" + fmtYear(p.death) + "）</div>" +
         '<div class="hint">此页链接即人生路线短链，复制分享后他人打开可复现全程轨迹。点击任一站进入逐站对读。</div></div>' +
         '<div class="card-block"><div class="label">站点一览</div><div class="route-stops">' + stops + "</div></div>" +
         profileCard(p) + '<div class="footer-note">' + esc(CFG.notice) + "</div>";
@@ -720,7 +730,7 @@
       '<div class="field"><span class="k">置信度</span><span class="v">' + esc(pl.confidence) + "</span></div>" +
       '<div class="hint" style="margin-top:8px">' + esc(pl.note) + "</div></div>" +
       (items.length ? items.map(function (x) {
-        return '<div class="card-block"><div class="label">' + esc(x.p.name) + " · " + esc(x.e.year) + "</div>" +
+        return '<div class="card-block"><div class="label">' + esc(x.p.name) + " · " + fmtYear(x.e.year) + "</div>" +
           '<div class="card-title" style="font-size:14px">' + esc(x.e.title) + "</div>" +
           '<div class="quote" style="font-size:12px">' + esc(x.e.historyQuote) + "</div>" +
           '<div class="card-sub" style="margin-top:6px">作品：' + esc(x.e.work ? x.e.work.title : "无") +
@@ -744,7 +754,7 @@
     if (years.indexOf(state.year) < 0) state.year = years[0];
     el.leftContent.innerHTML = '<div class="event-list">' + years.map(function (y) {
       return '<div class="event-item' + (y === state.year ? " active" : "") + '" data-year="' + y + '">' +
-        '<span class="yr">' + y + '</span><span>年</span></div>';
+        '<span class="yr">' + fmtYear(y) + '</span><span>年</span></div>';
     }).join("") + "</div>";
     el.leftContent.querySelectorAll("[data-year]").forEach(function (n) {
       n.addEventListener("click", function () {
@@ -754,7 +764,7 @@
     });
     const items = allEvents().filter(function (x) { return x.e.year === state.year; });
     el.rightContent.innerHTML = '<div class="card-block"><div class="label">时代切片</div>' +
-      '<div class="card-title">' + esc(state.year) + " 年</div>" +
+      '<div class="card-title">' + fmtYear(state.year) + " 年</div>" +
       '<div class="card-sub">当年 ' + items.length + " 位诗人在样板库中有活动</div></div>" +
       (items.length ? items.map(function (x) {
         return '<div class="card-block"><div class="label">' + esc(x.p.name) + " · " + esc(x.e.era) + "</div>" +
@@ -770,7 +780,7 @@
         jumpToEvent(a.getAttribute("data-jump"));
       });
     });
-    el.mapTagText.textContent = "一时 · " + state.year + " 年";
+    el.mapTagText.textContent = "一时 · " + fmtYear(state.year) + " 年";
     drawMap(items.map(function (x) {
       return { id: "t:" + x.e.id, place: x.e.place, style: "red" };
     }), [], null);
