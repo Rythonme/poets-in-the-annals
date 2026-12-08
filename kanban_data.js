@@ -2,12 +2,12 @@
 // 任务状态变更后只需修改本文件，刷新 kanban.html 即可生效
 window.KANBAN_DATA = {
   "project": "Poets in the Annals · 史笔诗心",
-  "updated": "2026-12-07 14:30",
+  "updated": "2026-12-08 21:10",
   "summary": {
     "total": 49,
-    "done": 41,
+    "done": 42,
     "doing": 0,
-    "todo": 8,
+    "todo": 7,
     "blocked": 0
   },
   "tasks": [
@@ -447,10 +447,10 @@ window.KANBAN_DATA = {
       "id": "P7-3",
       "phase": "P7 扩至 200 人",
       "title": "新增人物骨架补齐（5→10 节点）",
-      "desc": "100 位新增人物为骨架级（各 5 节点），后续逐批补齐至 10 节点；比较图谱未纳入新人物，后续扩充。",
-      "status": "待办",
+      "desc": "2028-03 批次：2028-02 的 100 位新人物每人 +5 节点补至 10（张若虚史传所限 9），+500 节点/+116 系年作品/+62 地点；校验 0 错误，A+B 73.8%。",
+      "status": "已完成",
       "owner": "WorkBuddy",
-      "updated": "2026-12-07"
+      "updated": "2026-12-08"
     }
   ]
 };
